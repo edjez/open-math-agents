@@ -1,0 +1,267 @@
+{
+  "archivesha256": "9e4c5af72328002f63d2b5c79a7308393112228e142f91ea577fdf213d99fd67",
+  "by_path_order": [
+    {
+      "n": 1,
+      "cap": 32,
+      "calls": 0,
+      "residual": 0,
+      "states": 0,
+      "reused": 0
+    },
+    {
+      "n": 2,
+      "cap": 32,
+      "calls": 0,
+      "residual": 0,
+      "states": 0,
+      "reused": 0
+    },
+    {
+      "n": 3,
+      "cap": 32,
+      "calls": 3,
+      "residual": 0,
+      "states": 0,
+      "reused": 0
+    },
+    {
+      "n": 4,
+      "cap": 32,
+      "calls": 5,
+      "residual": 0,
+      "states": 0,
+      "reused": 0
+    },
+    {
+      "n": 5,
+      "cap": 32,
+      "calls": 6,
+      "residual": 0,
+      "states": 0,
+      "reused": 0
+    },
+    {
+      "n": 6,
+      "cap": 32,
+      "calls": 17,
+      "residual": 0,
+      "states": 0,
+      "reused": 4
+    },
+    {
+      "n": 7,
+      "cap": 32,
+      "calls": 45,
+      "residual": 0,
+      "states": 0,
+      "reused": 7
+    },
+    {
+      "n": 8,
+      "cap": 32,
+      "calls": 50,
+      "residual": 0,
+      "states": 0,
+      "reused": 7
+    },
+    {
+      "n": 9,
+      "cap": 32,
+      "calls": 72,
+      "residual": 0,
+      "states": 0,
+      "reused": 10
+    },
+    {
+      "n": 10,
+      "cap": 32,
+      "calls": 227,
+      "residual": 0,
+      "states": 0,
+      "reused": 34
+    },
+    {
+      "n": 11,
+      "cap": 32,
+      "calls": 352,
+      "residual": 0,
+      "states": 0,
+      "reused": 49
+    },
+    {
+      "n": 12,
+      "cap": 32,
+      "calls": 893,
+      "residual": 0,
+      "states": 0,
+      "reused": 118
+    },
+    {
+      "n": 13,
+      "cap": 32,
+      "calls": 1854,
+      "residual": 0,
+      "states": 0,
+      "reused": 239
+    },
+    {
+      "n": 14,
+      "cap": 32,
+      "calls": 4382,
+      "residual": 0,
+      "states": 0,
+      "reused": 597
+    },
+    {
+      "n": 15,
+      "cap": 32,
+      "calls": 9191,
+      "residual": 0,
+      "states": 0,
+      "reused": 1319
+    },
+    {
+      "n": 16,
+      "cap": 32,
+      "calls": 12721,
+      "residual": 0,
+      "states": 0,
+      "reused": 1433
+    },
+    {
+      "n": 17,
+      "cap": 32,
+      "calls": 17914,
+      "residual": 2,
+      "states": 6,
+      "reused": 1859
+    },
+    {
+      "n": 18,
+      "cap": 32,
+      "calls": 38202,
+      "residual": 2,
+      "states": 6,
+      "reused": 4837
+    },
+    {
+      "n": 19,
+      "cap": 32,
+      "calls": 57330,
+      "residual": 15,
+      "states": 105,
+      "reused": 6083
+    },
+    {
+      "n": 20,
+      "cap": 32,
+      "calls": 120636,
+      "residual": 68,
+      "states": 655,
+      "reused": 12350
+    },
+    {
+      "n": 21,
+      "cap": 32,
+      "calls": 185292,
+      "residual": 170,
+      "states": 1509,
+      "reused": 18312
+    },
+    {
+      "n": 22,
+      "cap": 32,
+      "calls": 350340,
+      "residual": 393,
+      "states": 2617,
+      "reused": 39292
+    },
+    {
+      "n": 23,
+      "cap": 32,
+      "calls": 628809,
+      "residual": 1046,
+      "states": 5423,
+      "reused": 68988
+    },
+    {
+      "n": 24,
+      "cap": 32,
+      "calls": 1163484,
+      "residual": 1855,
+      "states": 11933,
+      "reused": 114474
+    },
+    {
+      "n": 25,
+      "cap": 32,
+      "calls": 2040061,
+      "residual": 3750,
+      "states": 29309,
+      "reused": 202468
+    },
+    {
+      "n": 26,
+      "cap": 32,
+      "calls": 3728237,
+      "residual": 7825,
+      "states": 58337,
+      "reused": 391432
+    },
+    {
+      "n": 27,
+      "cap": 32,
+      "calls": 6824748,
+      "residual": 18241,
+      "states": 126432,
+      "reused": 701024
+    },
+    {
+      "n": 28,
+      "cap": 32,
+      "calls": 13258502,
+      "residual": 45809,
+      "states": 273737,
+      "reused": 1351493
+    },
+    {
+      "n": 29,
+      "cap": 32,
+      "calls": 23420456,
+      "residual": 88402,
+      "states": 422806,
+      "reused": 2421673
+    },
+    {
+      "n": 30,
+      "cap": 32,
+      "calls": 42985481,
+      "residual": 149915,
+      "states": 513700,
+      "reused": 4719899
+    },
+    {
+      "n": 31,
+      "cap": 32,
+      "calls": 82353124,
+      "residual": 327770,
+      "states": 757803,
+      "reused": 9084190
+    },
+    {
+      "n": 32,
+      "cap": 32,
+      "calls": 149006272,
+      "residual": 624399,
+      "states": 685566,
+      "reused": 17089179
+    }
+  ],
+  "totals": {
+    "calls": 326208706,
+    "residual": 1269662,
+    "states": 2889944,
+    "reused": 36231370
+  }
+}

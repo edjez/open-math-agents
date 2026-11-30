@@ -1,6 +1,6 @@
 # Bipartite graphs with up to two degree-two vertices
 
-Every nonempty finite simple bipartite graph on at most **107 vertices**, with minimum degree at least two and at most two vertices of degree two, contains a cycle of length **4, 8, 16 or 32**. The two exceptional vertices can lie on either side. The finite input is the exhaustive order-35 one-defect census. [Census and reproduction](marked_paths.md)
+Every nonempty finite simple bipartite graph on at most **113 vertices**, with minimum degree at least two and at most two vertices of degree two, contains a cycle of length **4, 8, 16 or 32**. The two exceptional vertices can lie on either side. The finite input is the exhaustive order-37 one-defect census. [Census and reproduction](marked_paths.md)
 
 ## A reduction that scales with the census
 
@@ -14,7 +14,7 @@ Write m for the size of the smaller color class and use its vertices as receiver
 
 Use the weighted polynomial pair-selection lemma on the chosen suppliers. At least one supplier selects a pair and every active supplier selects exactly two neighbors. All nonisolated receivers except possibly one have selected degree at least three. Two suppliers selecting the same pair form a 4-cycle in the original graph. Otherwise contract each supplier to its selected edge and remove any exceptional leaf. The resulting nonempty simple graph has at most m edges, one vertex of degree at least two and all other vertices of degree at least three. Each cycle lifts to a simple cycle of twice its length, because different projected edges have different suppliers. [Pair selection](../lean/Erdos64MixedMarks.lean) · [Contraction and leaf removal](../lean/Erdos64BipartiteBudget.lean)
 
-With h projected vertices and e edges, the degree sum gives 3h ≤ 2e+1 ≤ 2m+1. The displayed order bound therefore gives h ≤ L. The projection, counting, cycle lifting and deduction from the finite hypothesis are verified in Lean. The order-35 enumeration is a separate C++ check. [Parameterized Lean theorem](../lean/Erdos64MarkedBounds.lean)
+With h projected vertices and e edges, the degree sum gives 3h ≤ 2e+1 ≤ 2m+1. The displayed order bound therefore gives h ≤ L. The projection, counting, cycle lifting and deduction from the finite hypothesis are verified in Lean. The order-37 enumeration is a separate C++ check. [Parameterized Lean theorem](../lean/Erdos64MarkedBounds.lean)
 
 Ducoffe and Dumitru verified every bipartite minimum-degree-three graph through order 66. The marked bound also permits two degree-two vertices. [Ducoffe and Dumitru, Theorem 5.1](https://arxiv.org/html/2609.28594v1#S5)
 

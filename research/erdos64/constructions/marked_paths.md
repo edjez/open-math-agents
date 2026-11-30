@@ -1,8 +1,8 @@
 # Longest-path census with one distinguished vertex
 
-**Finite result.** Every nonempty finite simple graph on at most 35 vertices with a distinguished vertex of degree at least two and all other vertices of degree at least three contains a cycle of length 4, 8 or 16.
+**Finite result.** Every nonempty finite simple graph on at most 37 vertices with a distinguished vertex of degree at least two and all other vertices of degree at least three contains a cycle of length 4, 8 or 16.
 
-**Bipartite consequence.** Every nonempty finite simple bipartite graph on at most 107 vertices and of minimum degree at least three contains a cycle of length 4, 8, 16 or 32.
+**Bipartite consequence.** Every nonempty finite simple bipartite graph on at most 113 vertices and of minimum degree at least three contains a cycle of length 4, 8, 16 or 32.
 
 ## Exhaustiveness
 
@@ -26,7 +26,7 @@ Let the smaller color class have \(b\) vertices. Choose \(b\) suppliers from the
 
 At each receiver except one, impose the degree-two polynomial \(d+\binom d2=0\) modulo two, where \(d\) is the number of selected incidences. This excludes degrees one and two. Chevalley–Warning applies because the sum of degrees is at most \(2(b-1)\) and there are \(2b\) variables. There is a nonzero solution, since the zero solution contributes one to an even solution count.
 
-Two suppliers specifying the same edge give a four-cycle. Otherwise discard isolated receivers. If the exempt receiver is a leaf, remove it and designate its neighbor as the possible degree-two vertex. In every case the resulting graph is nonempty and has at most \(\lfloor(2b+1)/3\rfloor\) vertices. Indeed, before leaf removal there are at most \(b\) edges and total degree at least \(3s-1\) when the exempt degree is at least two. If the exempt degree is one, total degree is at least \(3s-2\), and removing that vertex gives the stated bound as well. At order 107 we have \(b\le53\), so the projected order is at most 35.
+Two suppliers specifying the same edge give a four-cycle. Otherwise discard isolated receivers. If the exempt receiver is a leaf, remove it and designate its neighbor as the possible degree-two vertex. In every case the resulting graph is nonempty and has at most \(\lfloor(2b+1)/3\rfloor\) vertices. Indeed, before leaf removal there are at most \(b\) edges and total degree at least \(3s-1\) when the exempt degree is at least two. If the exempt degree is one, total degree is at least \(3s-2\), and removing that vertex gives the stated bound as well. At order 113 we have \(b\le56\), so the projected order is at most 37.
 
 Every simple cycle in the projection lifts to a simple cycle of twice its length by inserting the distinct suppliers. This gives the three doubled lengths.
 
@@ -35,9 +35,10 @@ Every simple cycle in the projection lifts to a simple cycle of twice its length
 The [enumerator](verify_marked_paths.cpp) uses C++17 with Clang bit operations and supports labels through ambient order 63. Exit zero means all requested path orders were refuted. Exit one means an unresolved branch was reached. Exit two means invalid arguments.
 
 ```sh
-clang++ -std=c++17 -O3 -Wall -Wextra -Wpedantic /Users/edjez/_src/lefttosolve/work/erdos64/constructions/verify_marked_paths.cpp -o /private/tmp/erdos64-verify-marked-paths
+clang++ -std=c++17 -O3 -Wall -Wextra -Wpedantic verify_marked_paths.cpp -o /private/tmp/erdos64-verify-marked-paths
 /private/tmp/erdos64-verify-marked-paths --ambient 31 {1..31}
 /private/tmp/erdos64-verify-marked-paths --ambient 35 {1..35}
+/private/tmp/erdos64-verify-marked-paths --edge-minimal --ambient 37 37 36 35 34 33 32 {1..31}
 /private/tmp/erdos64-verify-marked-paths --no-rebase --ambient 25 {1..25}
 ```
 
@@ -66,3 +67,14 @@ The complete ambient-35 run made 13,065,978 primary calls, 11,275,587 expansions
 | 33 | 319 | 1,775,582 | 1,514,221 | 259,300 | 14,478 | 111,665 | 20,765 |
 | 34 | 344 | 3,102,459 | 2,697,824 | 402,350 | 27,359 | 148,363 | 22,534 |
 | 35 | 370 | 5,637,534 | 4,998,818 | 636,379 | 55,076 | 128,678 | 0 |
+
+The complete edge-minimal ambient-37 run made 40,779,318 primary calls, 34,970,201 expansions, 4,053,195 successful relabelings, 15,843 memo hits and 2,227,475 residual visits. It took 1,127.68 seconds wall time.
+
+| Path order | Initial pairs | Primary calls | Expansions | Relabelings | Residual roots | Residual visits | Longer-path prunes |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 32 | 295 | 1,033,943 | 838,114 | 160,928 | 9,556 | 132,795 | 40,571 |
+| 33 | 319 | 1,733,344 | 1,425,928 | 242,702 | 13,914 | 187,227 | 51,504 |
+| 34 | 344 | 3,019,761 | 2,522,585 | 373,864 | 26,497 | 294,807 | 69,369 |
+| 35 | 370 | 5,469,506 | 4,651,077 | 587,230 | 52,606 | 431,088 | 71,110 |
+| 36 | 397 | 9,956,109 | 8,590,611 | 932,846 | 101,549 | 573,975 | 79,592 |
+| 37 | 425 | 18,093,742 | 15,810,101 | 1,459,101 | 176,115 | 435,139 | 0 |

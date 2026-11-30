@@ -4,7 +4,9 @@
 #include <array>
 #include <charconv>
 #include <cstdint>
+#include <cstdlib>
 #include <iostream>
+#include <limits>
 #include <string_view>
 #include <unordered_set>
 #include <vector>
@@ -36,6 +38,8 @@ struct KeyHash {
 struct Neighborhood {
     int vertex = -1;
     std::vector<Bits> choices;
+    bool reused = false;
+    bool long_cycle = false;
 };
 
 template<std::size_t words>
@@ -47,6 +51,10 @@ struct Census {
     const Bits labels;
     const bool use_rebase;
     const bool edge_minimal;
+    const bool marked;
+    const bool also32;
+    const bool rotation32;
+    const bool defer_seeds;
     std::array<Bits, 63> adjacency{};
     std::array<Bits, 63> proven_pairs{};
     Bits excess = 0;
@@ -62,10 +70,16 @@ struct Census {
     std::uint64_t residual_start = 0;
     std::uint64_t longer_prunes = 0;
     std::uint64_t excess_prunes = 0;
+    std::uint64_t rotation_prunes = 0;
+    std::uint64_t deferrals = 0;
+    std::uint64_t work_left = 0;
+    bool deferred = false;
 
-    Census(int order, int ambient, bool rebase, bool minimal)
+    Census(int order, int ambient, bool rebase, bool minimal, bool with_mark, bool with32,
+           bool rotated32, bool defer)
         : n(order), cap(ambient), labels(bit(order) - 1), use_rebase(rebase),
-          edge_minimal(minimal) {
+          edge_minimal(minimal), marked(with_mark), also32(with32), rotation32(rotated32),
+          defer_seeds(defer) {
         for (int i = 0; i + 1 < n; ++i) toggle(i, i + 1);
     }
 
@@ -98,24 +112,71 @@ struct Census {
     }
 
     int deficit(int u) const {
-        return (u == 0 ? 2 : 3) - __builtin_popcountll(adjacency[u]);
+        return (marked && u == 0 ? 2 : 3) - __builtin_popcountll(adjacency[u]);
     }
 
-    Neighborhood extensions(int u) const {
+    Bits can_grow(Bits candidates) const {
+        if (marked || excess == 0) return candidates;
+        for (Bits rest = candidates; rest;) {
+            const int v = pop(rest);
+            if ((adjacency[v] & excess) && __builtin_popcountll(adjacency[v]) >= 3)
+                candidates &= ~bit(v);
+        }
+        return candidates;
+    }
+
+    static Bits interval(int a, int b) {
+        return (bit(std::max(a, b) + 1) - 1) ^ (bit(std::min(a, b)) - 1);
+    }
+
+    // Length-30/31 paths are optional pruning evidence. Inspect paths that
+    // use the numbered path and at most one of the known chords.
+    void long_hits(int start, Bits excluded, int length, Bits& wanted) const {
+        if (!also32 || n < 32 || start >= n || !wanted) return;
+        auto record = [&](int end, Bits segment, Bits used) {
+            if (end >= 0 && end < n && !(segment & used)) wanted &= ~bit(end);
+        };
+        for (int end : {start - length, start + length})
+            if (end >= 0 && end < n) record(end, interval(start, end), excluded);
+        for (int a = 0; a < n && wanted; ++a) {
+            const int remaining = length - std::abs(start - a) - 1;
+            if (remaining < 0) continue;
+            const Bits first = interval(start, a);
+            if (first & excluded) continue;
+            const Bits used = first | excluded;
+            const Bits base = (a ? bit(a - 1) : 0) | (a + 1 < n ? bit(a + 1) : 0);
+            Bits chords = adjacency[a] & labels & ~(base | used);
+            while (chords) {
+                const int b = pop(chords);
+                for (int end : {b - remaining, b + remaining})
+                    if (end >= 0 && end < n) record(end, interval(b, end), used);
+            }
+        }
+    }
+
+    Neighborhood extensions(int u, Bits rotated_block = 0) const {
         Neighborhood result{u, {}};
-        Bits candidates = labels & ~(adjacency[u] | bit(u));
+        Bits candidates = can_grow(labels & ~(adjacency[u] | bit(u) | rotated_block));
         path_hits(u, bit(u), std::min(15, n - 1), bit(3) | bit(7) | bit(15), candidates);
+        long_hits(u, 0, 31, candidates);
         if (deficit(u) == 1) {
             while (candidates) result.choices.push_back(bit(pop(candidates)));
         } else {
             while (candidates) {
                 const int a = pop(candidates);
                 Bits compatible = candidates;
+                if (!marked && __builtin_popcountll(adjacency[a]) == 3) {
+                    for (Bits adjacent = adjacency[a] & compatible; adjacent;) {
+                        const int b = pop(adjacent);
+                        if (__builtin_popcountll(adjacency[b]) == 3) compatible &= ~bit(b);
+                    }
+                }
                 // A cycle using both new edges consists of those edges and
                 // an old path between their other ends which avoids u.
                 if (compatible) {
                     path_hits(a, bit(a) | bit(u), std::min(14, n - 2),
                               bit(2) | bit(6) | bit(14), compatible);
+                    long_hits(a, bit(u), 30, compatible);
                 }
                 while (compatible) result.choices.push_back(bit(a) | bit(pop(compatible)));
             }
@@ -129,7 +190,7 @@ struct Census {
 
     // Enumerate genuine spanning paths by prefix rotations. The cap only
     // limits the choice of branching endpoint and never excludes a graph.
-    Neighborhood select() const {
+    Neighborhood select(bool try_reuse = false) const {
         Path straight{};
         for (int i = 0; i < n; ++i) straight[i] = i;
         std::vector<Path> queue{straight};
@@ -137,12 +198,19 @@ struct Census {
         Neighborhood best;
         for (std::size_t i = 0; i < queue.size() && i < 100; ++i) {
             Path path = queue[i];
+            if (rotation32) {
+                for (int j = 0; j + 31 < n; ++j)
+                    if (adjacency[path[j]] & bit(path[j + 31]))
+                        return Neighborhood{-1, {}, false, true};
+            }
             for (int direction = 0; direction < 2; ++direction) {
                 const int u = path[0];
+                if (try_reuse && match_pair(path)) return Neighborhood{-1, {}, true};
                 if (!(seen_ends & bit(u))) {
                     seen_ends |= bit(u);
                     if (deficit(u) > 0) {
-                        improve(best, extensions(u));
+                        const Bits rotated_block = rotation32 && n >= 32 ? bit(path[31]) : 0;
+                        improve(best, extensions(u, rotated_block));
                         if (best.choices.empty()) return best;
                     }
                 }
@@ -187,6 +255,27 @@ struct Census {
         return false;
     }
 
+    bool rebase() const {
+        Path path{};
+        int fuel = 1500;
+        if (marked || __builtin_popcountll(adjacency[0]) == 1)
+            return find_rebase(path, 1, bit(0), fuel);
+
+        // In the unmarked problem the first label is arbitrary. Prefer
+        // starts with degree two, which offer fewer early branches.
+        for (int minimum : {2, 3}) {
+            for (int u = 0; u < n && fuel; ++u) {
+                if (std::min(3, __builtin_popcountll(adjacency[u])) != minimum) continue;
+                const int budget = std::min(fuel, 200);
+                int local = budget;
+                path[0] = u;
+                if (find_rebase(path, 1, bit(u), local)) return true;
+                fuel -= budget - local;
+            }
+        }
+        return false;
+    }
+
     bool longer_from(int u, Bits used, int size, int& fuel) const {
         if (!fuel) return false;
         --fuel;
@@ -216,6 +305,27 @@ struct Census {
             const int u = pop(high);
             if (adjacency[u] & high) return true;
         }
+        if (!marked && __builtin_popcountll(excess) >= 3) {
+            Bits neighbors = 0;
+            for (Bits rest = excess; rest;) neighbors |= adjacency[pop(rest)];
+            while (neighbors) {
+                const int u = pop(neighbors);
+                // This vertex cannot gain another edge by edge minimality.
+                // Removing it would leave its three neighbors of degree >=3.
+                if (__builtin_popcountll(adjacency[u]) == 3 && !(adjacency[u] & ~excess))
+                    return true;
+            }
+        }
+        return false;
+    }
+
+    bool have_work() {
+        if (!defer_seeds || work_left == std::numeric_limits<std::uint64_t>::max()) return true;
+        if (work_left != 0) {
+            --work_left;
+            return true;
+        }
+        deferred = true;
         return false;
     }
 
@@ -229,7 +339,9 @@ struct Census {
             for (int i = order; i < order + need; ++i) toggle(u, i);
             if (!done) return false;
         }
+        choices = can_grow(choices);
         path_hits(u, bit(u), std::min(15, order - 1), bit(3) | bit(7) | bit(15), choices);
+        long_hits(u, 0, 31, choices);
         while (choices) {
             const int v = pop(choices);
             toggle(u, v);
@@ -241,6 +353,7 @@ struct Census {
     }
 
     bool residual_visit(int order, int mark) {
+        if (!have_work()) return false;
         ++residual;
         if (violates_minimality(mark)) {
             ++excess_prunes;
@@ -256,8 +369,9 @@ struct Census {
         for (int u = 0; u < order; ++u) {
             const int missing = (u == mark ? 2 : 3) - __builtin_popcountll(adjacency[u]);
             if (missing <= 0) continue;
-            Bits choices = (bit(order) - 1) & ~(adjacency[u] | bit(u));
+            Bits choices = can_grow((bit(order) - 1) & ~(adjacency[u] | bit(u)));
             path_hits(u, bit(u), std::min(15, order - 1), bit(3) | bit(7) | bit(15), choices);
+            long_hits(u, 0, 31, choices);
             const int count = __builtin_popcountll(choices) + (cap - order);
             const int score = count - missing;
             if (score < best) {
@@ -277,7 +391,7 @@ struct Census {
         // When the actual distinguished vertex still needs a third edge,
         // the first branch records its allowance instead. Until then no
         // special label needs to be assigned to a newly discovered vertex.
-        if (mark < 0 && !fill_residual(pick, need - 1, order, pick, available)) return false;
+        if (marked && mark < 0 && !fill_residual(pick, need - 1, order, pick, available)) return false;
         return fill_residual(pick, need, order, mark, available);
     }
 
@@ -287,6 +401,7 @@ struct Census {
     }
 
     bool visit() {
+        if (!have_work()) return false;
         ++calls;
         if (violates_minimality(-1)) {
             ++excess_prunes;
@@ -296,17 +411,25 @@ struct Census {
             ++memo;
             return true;
         }
-        if (use_rebase && has_pair) {
-            int fuel = 1500;
-            Path path{};
-            if (find_rebase(path, 1, bit(0), fuel)) {
-                ++rebased;
-                remember_closed();
-                return true;
-            }
+        const bool can_rebase = use_rebase && has_pair;
+        if (marked && can_rebase && rebase()) {
+            ++rebased;
+            remember_closed();
+            return true;
+        }
+        const Neighborhood step = select(!marked && can_rebase);
+        if (step.long_cycle) {
+            ++rotation_prunes;
+            remember_closed();
+            return true;
+        }
+        if (step.reused ||
+            (!marked && can_rebase && (step.vertex < 0 || !step.choices.empty()) && rebase())) {
+            ++rebased;
+            remember_closed();
+            return true;
         }
         ++expanded;
-        const Neighborhood step = select();
         if (step.vertex < 0) {
             ++residual_start;
             if (!residual_visit(n, -1)) return false;
@@ -324,7 +447,10 @@ struct Census {
     }
 
     bool run() {
-        if (n == 1) return visit();
+        if (n == 1) {
+            work_left = 1;
+            return visit();
+        }
         const int endpoint = n - 1;
         const auto first = extensions(endpoint);
         // Process simpler seeds first so they can be reused by later searches.
@@ -332,23 +458,42 @@ struct Census {
         for (Bits group : first.choices) {
             toggle_group(endpoint, group);
             const Neighborhood next = select();
-            const auto score = next.vertex < 0 ? std::size_t{1000} : next.choices.size();
+            const auto score = next.long_cycle ? std::size_t{0}
+                : next.vertex < 0 ? std::size_t{1000} : next.choices.size();
             ranks.emplace_back(score, group);
             toggle_group(endpoint, group);
         }
         std::stable_sort(ranks.begin(), ranks.end(), [](const auto& a, const auto& b) {
             return a.first < b.first;
         });
-        for (auto [score, group] : ranks) {
-            toggle_group(endpoint, group);
-            const bool ruled_out = visit();
-            toggle_group(endpoint, group);
-            if (!ruled_out) return false;
-            ++root_pairs;
-            Bits pair = group;
-            const int first_end = pop(pair);
-            proven_pairs[first_end] |= pair;
-            has_pair = true;
+        const auto total = ranks.size();
+        constexpr auto max_budget = std::numeric_limits<std::uint64_t>::max();
+        std::uint64_t budget = n >= 38 ? 256 : 4096;
+        while (!ranks.empty()) {
+            std::vector<std::pair<std::size_t, Bits>> pending;
+            for (auto [score, group] : ranks) {
+                deferred = false;
+                work_left = budget;
+                toggle_group(endpoint, group);
+                const bool ruled_out = visit();
+                toggle_group(endpoint, group);
+                if (deferred) {
+                    ++deferrals;
+                    pending.emplace_back(score, group);
+                    continue;
+                }
+                if (!ruled_out) return false;
+                ++root_pairs;
+                if (!marked && root_pairs % 32 == 0)
+                    std::cerr << "path " << n << ": refuted " << root_pairs << " of "
+                              << total << " pairs, " << calls << " calls\n";
+                Bits pair = group;
+                const int first_end = pop(pair);
+                proven_pairs[first_end] |= pair;
+                has_pair = true;
+            }
+            ranks = std::move(pending);
+            budget = budget > max_budget / 4 ? max_budget : budget * 4;
         }
         return true;
     }
@@ -360,8 +505,9 @@ bool read_order(std::string_view arg, int& n) {
 }
 
 template<std::size_t words>
-bool run_case(int n, int cap, bool use_rebase, bool edge_minimal) {
-    Census<words> census(n, cap, use_rebase, edge_minimal);
+bool run_case(int n, int cap, bool use_rebase, bool edge_minimal, bool marked, bool also32,
+              bool rotation32, bool defer_seeds) {
+    Census<words> census(n, cap, use_rebase, edge_minimal, marked, also32, rotation32, defer_seeds);
     const bool ok = census.run();
     std::cout << "path " << n << ", ambient " << cap << ": " << (ok ? "ruled out" : "unresolved")
               << ", pairs " << census.root_pairs << ", calls " << census.calls
@@ -370,13 +516,18 @@ bool run_case(int n, int cap, bool use_rebase, bool edge_minimal) {
               << ", residual roots " << census.residual_start << ", residual states " << census.residual
               << ", longer-path prunes " << census.longer_prunes;
     if (edge_minimal) std::cout << ", excess prunes " << census.excess_prunes;
+    if (rotation32) std::cout << ", rotation C32 prunes " << census.rotation_prunes;
+    if (defer_seeds) std::cout << ", pair deferrals " << census.deferrals;
     std::cout << std::endl;
     return ok;
 }
 
-int main(int argc, char** argv) {
+int degree_paths_main(int argc, char** argv, bool marked) {
     bool use_rebase = true;
-    bool edge_minimal = false;
+    bool edge_minimal = !marked;
+    bool also32 = false;
+    bool rotation32 = false;
+    bool defer_seeds = false;
     int ambient = 0;
     int start = 1;
     while (start < argc) {
@@ -387,6 +538,16 @@ int main(int argc, char** argv) {
         } else if (option == "--edge-minimal") {
             edge_minimal = true;
             ++start;
+        } else if (option == "--also-32" && !marked) {
+            also32 = true;
+            ++start;
+        } else if (option == "--rotation32" && !marked) {
+            also32 = true;
+            rotation32 = true;
+            ++start;
+        } else if (option == "--defer-seeds" && !marked) {
+            defer_seeds = true;
+            ++start;
         } else if (option == "--ambient") {
             if (++start == argc || !read_order(argv[start], ambient)) return 2;
             ++start;
@@ -395,18 +556,25 @@ int main(int argc, char** argv) {
         }
     }
     if (start == argc) {
-        std::cerr << "usage: verify_marked_paths [--no-rebase] [--edge-minimal] [--ambient CAP] PATH_ORDER...\n";
+        std::cerr << "usage: " << argv[0] << " [--no-rebase] [--edge-minimal]";
+        if (!marked) std::cerr << " [--also-32] [--rotation32] [--defer-seeds]";
+        std::cerr << " [--ambient CAP] PATH_ORDER...\n";
         return 2;
     }
     for (int i = start; i < argc; ++i) {
         int n = 0;
         if (!read_order(argv[i], n) || (ambient && ambient < n)) return 2;
         const int cap = ambient ? ambient : n;
-        const bool ok = cap <= 32 ? run_case<8>(n, cap, use_rebase, edge_minimal)
-            : cap <= 40 ? run_case<13>(n, cap, use_rebase, edge_minimal)
-            : cap <= 48 ? run_case<18>(n, cap, use_rebase, edge_minimal)
-            : cap <= 56 ? run_case<25>(n, cap, use_rebase, edge_minimal)
-            : run_case<31>(n, cap, use_rebase, edge_minimal);
+        const bool ok = cap <= 32 ? run_case<8>(n, cap, use_rebase, edge_minimal, marked, also32, rotation32, defer_seeds)
+            : cap <= 40 ? run_case<13>(n, cap, use_rebase, edge_minimal, marked, also32, rotation32, defer_seeds)
+            : cap <= 48 ? run_case<18>(n, cap, use_rebase, edge_minimal, marked, also32, rotation32, defer_seeds)
+            : cap <= 56 ? run_case<25>(n, cap, use_rebase, edge_minimal, marked, also32, rotation32, defer_seeds)
+            : run_case<31>(n, cap, use_rebase, edge_minimal, marked, also32, rotation32, defer_seeds);
         if (!ok) return 1;
     }
+    return 0;
 }
+
+#ifndef ERDOS64_DEGREE_PATHS_NO_MAIN
+int main(int argc, char** argv) { return degree_paths_main(argc, argv, true); }
+#endif

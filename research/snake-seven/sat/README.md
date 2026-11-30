@@ -46,3 +46,5 @@ A [complete kernel replay for seven-cube case 371](kernel-shard371-checked.tar.g
 ## A representative case for the original cube graph
 
 In case 371, Lean proves CaseLift.no_canonical_trace for the original graph semantics. All 4,221 retained premises refer to the ordered geometric clauses checked in the DIMACS input. This joins the earlier resolution proof to the graph theorem for that case. The graph archive has SHA-256 e33f5b6221f32d4cb3885d1cd107aeda60b193615b4a39b011a0ba05f78f4f43. The replay driver includes the manifest of all 381 cases, per-case checkpointing, exact clause matching, and an aggregate checker that requires every individual case. Its SHA-256 is b69adbe85a94b6638b790afc2c3bd38f2b1bd556ff9f5da76423824fad90f54a.
+
+Median case 79 passed the numerical and graph-level Lean checks on Cedar in 31 minutes 41 seconds. The 290 modules prove the contradiction for its exact input and rule out the corresponding official graph trace. An independent restart from the finished checkpoint succeeded. [Case receipt](receipt-079.json)

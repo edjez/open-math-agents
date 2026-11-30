@@ -1,0 +1,41 @@
+{
+  "archive_sha256": "b6fa697d1666f3da450a5d02b88a5c1504a1356cd4aa201c96b880006a8c848b",
+  "axiom_log": {
+    "bytes": 181,
+    "name": "axioms.txt",
+    "sha256": "de9d28ccf7e8032a8a5d2c83ed18d89144c6dd12791284ba3e83a36bb0cccb54"
+  },
+  "case": 79,
+  "cnf_sha256": "8506ddbdf1bfe73fa9294e02616d9b93270c510c0317c445a5fc5e44d0aef82d",
+  "compact_checkpoint_bytes": 661487125,
+  "driver": {
+    "bytes": 13423,
+    "name": "driver.tar.gz",
+    "sha256": "c98b294bce5d6d0f7b10bd21a95fd950291853762faaf91ab0b610bc89f5b980"
+  },
+  "durable_dir": "kernel-fleet/case-079/c1e1cc83fc53322b9fe0",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "metrics_log": {
+    "bytes": 168068,
+    "name": "modules.json",
+    "sha256": "81aae245ad625cfedd3c010b652258ce2ff38408823c4c0b2c2ee6d18cb66703"
+  },
+  "module_count": 290,
+  "namespace": "SnakeQ7.C079",
+  "numbered_manifest_sha256": "894d9945af3a438ab1e376cbe826c4159a6d574d8da0afff1ab59f59b5354cc7",
+  "profile": "c1e1cc83fc53322b9fe0",
+  "proof_sha256": "293f2a03ce6cc6cd5de174d1d4aad9502622443bd97e7997fc1fe001e4bc9add",
+  "proof_stats": {
+    "applications": 16598619,
+    "derived": 160067,
+    "operations": 3569596,
+    "originals": 5861
+  },
+  "public_manifest_sha256": "e3f4c03b9749e84ae7f41453987c24515bf80c04b29ecfb65cb43c6bd23511c7",
+  "sources": {
+    "bytes": 66640154,
+    "name": "sources.tar.gz",
+    "sha256": "2ab947994721254ff6a1a2f8de9a049b8320921250f7d8986b1b3067481ebda3"
+  },
+  "theorem": "'SnakeQ7.C079.CaseLift.no_canonical_trace' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}

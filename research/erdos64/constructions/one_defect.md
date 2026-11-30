@@ -1,6 +1,6 @@
 # A bounded-order check for cubic bipartite graphs
 
-Every nonempty finite simple cubic bipartite graph on at most 98 vertices has a cycle of length 4, 8, 16 or 32. The computation checks connected simple graphs without cycles of length 4, 8 or 16 in two families. The first family has one vertex of degree two and all other vertices of degree three, with order at most 31. The second family is cubic, with order at most 32. Neither family contains a graph avoiding all three lengths.
+Every nonempty finite simple cubic bipartite graph on at most 104 vertices has a cycle of length 4, 8, 16 or 32. The computation checks connected simple graphs without cycles of length 4, 8 or 16 in two families. The first family has one vertex of degree two and all other vertices of degree three, with order at most 33. The second family is cubic, with order at most 34. Neither family contains a graph avoiding all three lengths.
 
 ## Parity projection
 
@@ -9,7 +9,7 @@ Let the two sides of a cubic bipartite graph \(G\) of order \(N\) be \(L\) and \
 - If the kernel contains a nonempty \(S\), each right vertex has zero or two neighbors in \(S\). Replace each right vertex with two such neighbors by an edge between them. The resulting graph on \(s=|S|\) vertices is cubic and satisfies \(3s\le N\). The sum of degrees is \(3s\), so \(s\) is even.
 - If the kernel is trivial, \(\sigma\) is bijective. Take the preimage \(S\) of any singleton \(\{r\}\). Remove one incidence from \(r\) into \(S\) and use the same projection. The resulting graph has one degree-two vertex and all other vertices cubic. Before removing the incidence, \(r\) contributes at most three and each other right vertex contributes at most two, so \(3s\le N+1\). The sum of degrees after projection is \(3s-1\), so \(s\) is odd.
 
-A parallel pair gives a four-cycle in \(G\). In a simple projection each edge has its own right vertex as a supplier, so every simple cycle lifts to a simple cycle of twice its length. Each connected component is cubic or has just one degree-two vertex. If the census reaches order \(2k\) for cubic graphs and \(2k-1\) for graphs with one degree-two vertex, it covers \(N\le 6k\) because \(s\) is odd in the singleton case. The computed caps give \(k=16\).
+A parallel pair gives a four-cycle in \(G\). In a simple projection each edge has its own right vertex as a supplier, so every simple cycle lifts to a simple cycle of twice its length. Each connected component is cubic or has just one degree-two vertex. If the census reaches order \(2k\) for cubic graphs and \(2k-1\) for graphs with one degree-two vertex, it covers \(N\le 6k\) because \(s\) is odd in the singleton case. The primary computation gives \(k=17\). The independent verifier reaches \(k=16\).
 
 ## The boundary order
 
@@ -21,7 +21,7 @@ Every incidence at a vertex in \(A\) supplies an edge of \(F\), except for the i
 
 Apply the parity map from \(A\) to \(B\). A nonempty kernel set projects to a cubic graph or a graph with one degree-two vertex, according to whether it contains \(a\). If the map is bijective, use a singleton preimage that omits \(a\). Such a preimage exists because the preimages of the two singleton neighbors of \(a\) differ by \(\{a\}\). Remove one incidence into the singleton as before to obtain one degree-two vertex. The order \(s\) of the second projection satisfies \(3s-1\le 2|B|\) in the kernel case and \(3s\le 2|B|+1\) in the singleton case. Therefore \(s\le\lfloor(2k+1)/3\rfloor\).
 
-A parallel pair in the second projection gives a four-cycle in \(F\) and an eight-cycle in \(G\). Otherwise, the census on a connected component gives a cycle of length 4 or 8 whenever \(\lfloor(2k+1)/3\rfloor<16\). It lifts twice to length 16 or 32 in \(G\). At \(N=98\) the second projection has order at most 11.
+A parallel pair in the second projection gives a four-cycle in \(F\) and an eight-cycle in \(G\). Otherwise, the census on a connected component gives a cycle of length 4 or 8 whenever \(\lfloor(2k+1)/3\rfloor<16\). It lifts twice to length 16 or 32 in \(G\). At \(N=104\) the second projection has order at most 11.
 
 ## Reproducing the census
 
@@ -33,6 +33,8 @@ The first implementation processes labels in order and checks each proposed old 
 clang++ -std=c++17 -O3 one_defect.cpp -o ./erdos64-one-defect
 ./erdos64-one-defect 29 2
 ./erdos64-one-defect 30 3
+./erdos64-one-defect 33 2
+./erdos64-one-defect 34 3
 clang++ -std=c++17 -O3 verify_one_defect.cpp -o ./erdos64-verify-one-defect
 ./erdos64-verify-one-defect 29 2
 ./erdos64-verify-one-defect 30 3
@@ -48,6 +50,8 @@ For both programs, exit status 0 means that the search exhausted its branches wi
 | 30 | 3 | 34,321,442 |
 | 31 | 2 | 65,055,021 |
 | 32 | 3 | 112,030,521 |
+
+The sequential-label search reached cap 33 for one degree-two vertex after 189,782,020 states and cap 34 for cubic graphs after 293,054,142 states. Both exited with status 0. These two additional runs extend the bound from 98 to 104 vertices. The independent neighborhood search above gives a separate verification through 98.
 
 Ripatti's 2017 conference abstract reports order 78 as the smallest cubic graph avoiding 4, 8 and 16. Using that reported census, join the two degree-two vertices in two disjoint copies of a graph by a bridge. This gives a cubic graph with the same cycle lengths and twice the order. The reported census then supplies the hypotheses for \(k=19\), giving order 116 by the same projection argument. [Ripatti, p. 118](https://isem.irk.ru/conferences/mopt2017/en/Abstracts_baikal2017.pdf)
 

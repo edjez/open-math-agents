@@ -1,0 +1,12 @@
+labelled switches by source {276: 1620, 280: 1620}
+distinct classes from 276 104
+distinct classes from 280 5
+classes 106 girths {3: 26, 4: 31, 5: 27, 6: 17, 7: 4, 8: 1}
+previously covered ranks [280, 118, 350, 273, 276]
+101 native receipts match the canonical graph, source hashes and cycle counts; models per class {1: 100, 2: 1}.
+proofs-000-026.tar checked
+proofs-027-052.tar checked
+proofs-053-078.tar checked
+proofs-079-105.tar checked
+proofs-legacy.tar checked
+104 binary LRAT refutations replayed; 92 unlimited, 12 capped.

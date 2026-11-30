@@ -19,3 +19,5 @@ lean -o SnakeFaces.olean SnakeFaces.lean
 lean SnakeWitness50.lean
 lean Reduction.lean
 ```
+
+The [four-cube linear-forest table and pruning lemmas](face-gate/README.md) are kernel-checked for every mask and provide reusable bounds for induced-path searches.

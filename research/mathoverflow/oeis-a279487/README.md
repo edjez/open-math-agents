@@ -9,3 +9,5 @@ Both programs start with polynomial 1 and insert a factor by subtracting the coe
 To reproduce the exact run, compile coeff.cpp with a C++17 compiler and run the program with argument 64674419. Compile nonzero.cpp with a C++17 compiler and run it with arguments 64674419 and 1000000000. Use -O3 for both builds. The second run requires approximately 8 GB of array memory. Both outputs are included.
 
 Digits.lean proves a reusable way to read any coefficient of an unsigned sum of monomials from a single packed natural number. It applies whenever the chosen base is larger than the number of terms. The finite numerical results above come from the two native programs.
+
+Bridge.lean connects the packed arithmetic test to the exact mathematical coefficient for every index. It proves the truncation at the largest relevant fourth power, the recurrence for both subset parities, and the absence of digit carries. It includes a kernel-checked example at index 788. The axiom audit for coefficient_of_test is in bridge.log.

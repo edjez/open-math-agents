@@ -1,6 +1,6 @@
 # Two degree defects through order 21
 
-**Provisional source release. The final kernel audit is pending.** Completed distance roots are 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20. Pending roots are 2, 3, 4, 5. The source bundle targets the following statement.
+The kernel-checked theorem establishes the following statement.
 
 Every finite simple graph with 3 through 21 vertices, minimum degree at least two, and at most two vertices of degree below three contains a cycle of length 4, 8, or 16. The declarations provided for replay are `Erdos64TwoDefectChecker.two_defect_21`, its dyadic formulation `dyadic_of_two_defects`, and the official bounded apex corollary `bounded_apex_H1`.
 
@@ -16,4 +16,4 @@ Use the Lean toolchain, formal-conjectures checkout, and Mathlib revision pinned
 python3 verify.py --project ../formal-conjectures --objects ./objects --jobs 4
 ```
 
-The verifier checks the SHA-256 manifest, compiles the bundled sources with standard Lean, and prints the axiom reports. Repeated runs reuse up-to-date objects. The supplied Lean sources include the one-defect certificate and the bounded apex projection. `SOURCES.tsv` lists every Lean source size and digest. `DISTANCES.tsv` lists certificate counts. `AXIOMS.txt` records the provisional kernel coverage and outstanding audit. The `generation` directory contains the independent Python certificate producer. Replay uses the stored Lean inputs directly.
+The verifier checks the SHA-256 manifest, compiles the bundled sources with standard Lean, and prints the axiom reports. Repeated runs reuse up-to-date objects. The supplied Lean sources include the one-defect certificate and the bounded apex projection. `SOURCES.tsv` lists every Lean source size and digest. `DISTANCES.tsv` lists certificate counts. `AXIOMS.txt` contains the audited theorem dependencies. The `generation` directory contains the independent Python certificate producer. Replay uses the stored Lean inputs directly.

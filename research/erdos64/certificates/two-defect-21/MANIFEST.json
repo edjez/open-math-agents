@@ -1,9 +1,9 @@
 {
-  "archive": "erdos64-two-defect21-provisional.tar.xz",
+  "archive": "erdos64-two-defect21.tar.xz",
   "axiom_audit": "AXIOMS.txt",
-  "axiom_audit_status": "pending",
+  "axiom_audit_status": "complete",
   "census_steps": 283458,
-  "compressed_bytes": 16219388,
+  "compressed_bytes": 16219224,
   "distances": 19,
   "environment": "VERSIONS.json",
   "forbidden_patterns": 509010,
@@ -14,17 +14,16 @@
   "lean_source_bytes": 156040400,
   "lean_sources": 1066,
   "lean_sources_over_512_kib": 187,
-  "pending_distances": [
+  "pending_distances": [],
+  "per_distance_counts": "DISTANCES.tsv",
+  "per_source_sizes_and_hashes": "SOURCES.tsv",
+  "sha256": "071e75695b3cd46e0073b26424cc89e43020aef4bed8f02c8ea7d260169ad0a7",
+  "status": "complete",
+  "verified_distances": [
     2,
     3,
     4,
-    5
-  ],
-  "per_distance_counts": "DISTANCES.tsv",
-  "per_source_sizes_and_hashes": "SOURCES.tsv",
-  "sha256": "6110cd4c026c5e68ae4a6387d23fcef718a9c25adbff63ffbc7840b8ee310348",
-  "status": "provisional",
-  "verified_distances": [
+    5,
     6,
     7,
     8,

@@ -49,6 +49,49 @@ theorem of_one_weak_row (G : SimpleGraph V) [DecidableRel G.Adj] (S T : Finset V
   · exact Or.inr (Or.inr (Or.inl (lift 8 (by decide) c)))
   · exact Or.inr (Or.inr (Or.inr (lift 16 (by decide) c)))
 
+/-- All retained suppliers may be used when their weighted selection budget fits. -/
+theorem of_weighted_shores (G : SimpleGraph V) [DecidableRel G.Adj] (S T D : Finset V)
+    (receiver : T.Nonempty) (apart : Disjoint S T) (small : S.card ≤ 32)
+    (budget : 2*T.card + D.card < 2*S.card + 2)
+    (two : ∀ r ∈ S, 2 ≤ (T ∩ G.neighborFinset r).card)
+    (regular : ∀ r ∈ S, r ∉ D → 3 ≤ (T ∩ G.neighborFinset r).card)
+    (checked : Erdos64SmallEnumeration.FiniteClaim 21) :
+    cycleGraph 4 ⊑ G ∨ cycleGraph 8 ⊑ G ∨ cycleGraph 16 ⊑ G ∨ cycleGraph 32 ⊑ G := by
+  classical
+  by_cases square : cycleGraph 4 ⊑ G
+  · exact Or.inl square
+  obtain ⟨x,hx⟩ := receiver
+  let N (r : S) := (univ : Finset T).filter fun l => G.Adj l.val r.val
+  have counts (r : S) : (N r).card = (T ∩ G.neighborFinset r.val).card := by
+    apply card_bij (fun (l : T) _ => l.val)
+    · exact fun l hl => mem_inter.mpr ⟨l.prop, (G.mem_neighborFinset ..).mpr (mem_filter.mp hl).2.symm⟩
+    · exact fun _ _ _ _ eq => Subtype.ext eq
+    · intro w hw
+      obtain ⟨ht,he⟩ := mem_inter.mp hw
+      exact ⟨⟨w,ht⟩,mem_filter.mpr ⟨mem_univ _, ((G.mem_neighborFinset ..).mp he).symm⟩, rfl⟩
+  let weak := (univ : Finset S).filter fun r => r.val ∈ D
+  have card : weak.card ≤ D.card := by
+    apply card_le_card_of_injOn (fun r : S => r.val)
+    · exact fun r h => (mem_filter.mp h).2
+    · exact fun _ _ _ _ eq => Subtype.ext eq
+  obtain ⟨P, ne, allowed, shape, degrees⟩ := Erdos64MixedMarks.select_weighted_pairs
+    N weak ⟨x,hx⟩ (fun r => (counts r).symm ▸ two r.val r.prop)
+    (fun r h => (counts r).symm ▸ regular r.val r.prop (fun e => h (mem_filter.mpr ⟨mem_univ _,e⟩)))
+    (by simp only [Fintype.card_coe]; omega)
+  let front : T ↪ V := Function.Embedding.subtype _
+  let back : S ↪ V := Function.Embedding.subtype _
+  have separate (l : T) (r : S) : front l ≠ back r := by
+    intro eq
+    have same : l.val = r.val := eq
+    exact Finset.disjoint_left.mp apart r.prop (same ▸ l.prop)
+  obtain ⟨W, fin, H, z, bound, dz, normal, lift⟩ := Erdos64MarkedProjection.project_to_21
+    G front back separate (by simpa only [Fintype.card_coe] using small) ⟨x,hx⟩ P ne
+    (fun r l h => (mem_filter.mp (allowed r h)).2) shape degrees square
+  rcases Erdos64SmallEnumeration.of_finiteClaim H checked z bound dz normal with c | c | c
+  · exact Or.inr (Or.inl (lift 4 (by decide) c))
+  · exact Or.inr (Or.inr (Or.inl (lift 8 (by decide) c)))
+  · exact Or.inr (Or.inr (Or.inr (lift 16 (by decide) c)))
+
 /-- A nonempty set of degree-three-or-higher suppliers with at most 32 receivers,
 and at least as many suppliers as receivers, forces a bounded dyadic cycle. -/
 theorem of_suppliers (G : SimpleGraph V) [DecidableRel G.Adj] (S T : Finset V)
@@ -198,11 +241,11 @@ theorem of_even_apex (G : SimpleGraph V) [DecidableRel G.Adj] (z : V)
   · have lower : Fintype.card V ≤ 2 * Fintype.card {y : Y // C y = false} := by omega
     exact of_apex_large_color G z C false lower minimum size checked
 
-/-- Three cubic neighbors of an apex split across two colors with at most one
-on one shore, so one weak eligible row suffices. -/
-theorem of_few_cubic_neighbors (G : SimpleGraph V) [DecidableRel G.Adj] (z : V)
+/-- Use a single weak row on the balanced shores, or use the apex as an extra supplier. -/
+private theorem of_cubic_neighbor_bounds (G : SimpleGraph V) [DecidableRel G.Adj] (z : V)
     (bip : (G.induce {x | x ≠ z}).IsBipartite)
-    (few : ((G.neighborFinset z).filter (fun x => G.degree x = 3)).card ≤ 3)
+    (few : ((G.neighborFinset z).filter (fun x => G.degree x = 3)).card ≤ 3 ∨
+      (Fintype.card V ≤ 64 ∧ ((G.neighborFinset z).filter (fun x => G.degree x = 3)).card ≤ 7))
     (minimum : ∀ v, 3 ≤ G.degree v) (size : Fintype.card V ≤ 65)
     (checked : Erdos64SmallEnumeration.FiniteClaim 21) :
     cycleGraph 4 ⊑ G ∨ cycleGraph 8 ⊑ G ∨ cycleGraph 16 ⊑ G ∨ cycleGraph 32 ⊑ G := by
@@ -254,29 +297,121 @@ theorem of_few_cubic_neighbors (G : SimpleGraph V) [DecidableRel G.Adj] (z : V)
   let near (b : Bool) := A b ∩ vulnerable
   have separate : Disjoint (near true) (near false) := disTF.mono
     (inter_subset_left (s₂ := vulnerable)) (inter_subset_left (s₂ := vulnerable))
-  have bound : (near true).card + (near false).card ≤ 3 := by
+  have bound : (near true).card + (near false).card ≤ vulnerable.card := by
     have subset : near true ∪ near false ⊆ vulnerable :=
       union_subset inter_subset_right inter_subset_right
     have card := card_le_card subset
     rw [card_union_of_disjoint separate] at card
-    exact card.trans few
-  obtain ⟨b, one⟩ : ∃ b : Bool, (near b).card ≤ 1 := by
-    by_cases e : (near true).card ≤ 1
+    exact card
+  obtain ⟨b, best⟩ : ∃ b : Bool, (near b).card ≤ (near (!b)).card := by
+    by_cases e : (near true).card ≤ (near false).card
     · exact ⟨true,e⟩
-    · exact ⟨false, by omega⟩
-  obtain ⟨weak, only⟩ : ∃ w : V, ∀ v ∈ near b, v = w := by
-    by_cases has : (near b).Nonempty
-    · obtain ⟨w,hw⟩ := has
-      exact ⟨w, fun v hv => Finset.card_le_one.mp one v hv w hw⟩
-    · exact ⟨z, fun v hv => (has ⟨v,hv⟩).elim⟩
-  apply of_discarded_receiver G (A b) (A (!b)) (card_pos.mp (by cases b <;> omega)) (dis b)
-    (by cases b <;> simp <;> omega) (by cases b <;> simp <;> omega) z weak
-    (fun h => ((mem (!b) z).mp h).1 rfl) (cover b) (fun x _ => minimum x) _ checked
-  intro x hx different edge
-  by_contra! smaller
-  have base := minimum x
-  have deg3 : G.degree x = 3 := by omega
-  exact different (only x (mem_inter.mpr ⟨hx, mem_filter.mpr ⟨(G.mem_neighborFinset ..).mpr edge.symm, deg3⟩⟩))
+    · exact ⟨false, Nat.le_of_not_ge e⟩
+  have total : (near b).card + (near (!b)).card ≤ vulnerable.card := by
+    cases b <;> simp <;> omega
+  change vulnerable.card ≤ 3 ∨ (Fintype.card V ≤ 64 ∧ vulnerable.card ≤ 7) at few
+  by_cases one : (near b).card ≤ 1
+  · obtain ⟨weak, only⟩ : ∃ w : V, ∀ v ∈ near b, v = w := by
+      by_cases has : (near b).Nonempty
+      · obtain ⟨w,hw⟩ := has
+        exact ⟨w, fun v hv => Finset.card_le_one.mp one v hv w hw⟩
+      · exact ⟨z, fun v hv => (has ⟨v,hv⟩).elim⟩
+    apply of_discarded_receiver G (A b) (A (!b)) (card_pos.mp (by cases b <;> omega)) (dis b)
+      (by cases b <;> simp <;> omega) (by cases b <;> simp <;> omega) z weak
+      (fun h => ((mem (!b) z).mp h).1 rfl) (cover b) (fun x _ => minimum x) _ checked
+    intro x hx different edge
+    by_contra! smaller
+    have base := minimum x
+    have deg3 : G.degree x = 3 := by omega
+    exact different (only x (mem_inter.mpr ⟨hx, mem_filter.mpr ⟨(G.mem_neighborFinset ..).mpr edge.symm, deg3⟩⟩))
+
+  have tight : Fintype.card V ≤ 64 ∧ vulnerable.card ≤ 7 := few.resolve_left (by omega)
+  let T := A (!b)
+  let S := insert z (A b)
+  let D := if (near (!b)).card < 3 then insert z (near b) else near b
+  have other : z ∉ T := fun h => ((mem (!b) z).mp h).1 rfl
+  have sz : S.card = (A b).card + 1 :=
+    card_insert_of_notMem (fun h => ((mem b z).mp h).1 rfl)
+  have equal : T.card = (A b).card := by dsimp only [T]; cases b <;> simp <;> omega
+  have weakBound : D.card ≤ 3 := by
+    dsimp only [D]
+    split
+    · have h := card_insert_le z (near b)
+      omega
+    · omega
+  have noOverlap : Disjoint S T := by
+    apply Finset.disjoint_left.mpr
+    intro x hx ht
+    rcases mem_insert.mp hx with rfl | ha
+    · exact other ht
+    · exact Finset.disjoint_left.mp (dis b) ha ht
+  have rootLower : (near (!b)).card ≤ (T ∩ G.neighborFinset z).card := by
+    apply card_le_card
+    exact fun _ h => mem_inter.mpr ⟨(mem_inter.mp h).1,(mem_filter.mp (mem_inter.mp h).2).1⟩
+  have normal (r : V) (hr : r ∈ A b) : T ∩ G.neighborFinset r = (G.neighborFinset r).erase z := by
+    ext w
+    rw [mem_inter, mem_erase]
+    constructor
+    · exact fun h => ⟨fun e => other (e ▸ h.1), h.2⟩
+    · exact fun h => ⟨(cover b r hr w ((G.mem_neighborFinset ..).mp h.2)).resolve_left h.1,h.2⟩
+  have present : T.Nonempty := by
+    have h : (T ∩ G.neighborFinset z).card ≤ T.card := card_le_card inter_subset_left
+    exact card_pos.mp (by omega)
+  apply of_weighted_shores G S T D present
+    noOverlap (by cases b <;> omega) (by omega) _ _ checked
+  · intro r hr
+    rcases mem_insert.mp hr with rfl | ha
+    · omega
+    · rw [normal r ha]
+      have base := minimum r
+      rw [← card_neighborFinset_eq_degree] at base
+      by_cases hn : z ∈ G.neighborFinset r
+      · have := card_erase_add_one hn
+        omega
+      · rw [erase_eq_of_notMem hn]
+        omega
+  · intro r hr outside
+    rcases mem_insert.mp hr with rfl | ha
+    · by_cases lw : (near (!b)).card < 3
+      · exact (outside (by simp [D,lw])).elim
+      · omega
+    · rw [normal r ha]
+      by_cases hn : z ∈ G.neighborFinset r
+      · have base := minimum r
+        have greater : 4 ≤ G.degree r := by
+          by_contra! h
+          have e : G.degree r = 3 := by omega
+          have member : r ∈ near b := mem_inter.mpr ⟨ha, mem_filter.mpr
+            ⟨(G.mem_neighborFinset ..).mpr ((G.mem_neighborFinset ..).mp hn).symm,e⟩⟩
+          apply outside
+          dsimp only [D]
+          split
+          · exact mem_insert_of_mem member
+          · exact member
+        rw [← card_neighborFinset_eq_degree] at greater
+        have := card_erase_add_one hn
+        omega
+      · rw [erase_eq_of_notMem hn, card_neighborFinset_eq_degree]
+        exact minimum r
+
+/-- Three cubic neighbors of an apex split across two colors with at most one
+on one shore, so one weak eligible row suffices. -/
+theorem of_few_cubic_neighbors (G : SimpleGraph V) [DecidableRel G.Adj] (z : V)
+    (bip : (G.induce {x | x ≠ z}).IsBipartite)
+    (few : ((G.neighborFinset z).filter (fun x => G.degree x = 3)).card ≤ 3)
+    (minimum : ∀ v, 3 ≤ G.degree v) (size : Fintype.card V ≤ 65)
+    (checked : Erdos64SmallEnumeration.FiniteClaim 21) :
+    cycleGraph 4 ⊑ G ∨ cycleGraph 8 ⊑ G ∨ cycleGraph 16 ⊑ G ∨ cycleGraph 32 ⊑ G := by
+  exact of_cubic_neighbor_bounds G z bip (Or.inl few) minimum size checked
+
+/-- Seven cubic neighbors suffice through order 64 by retaining an extra supplier. -/
+theorem of_seven_cubic_neighbors (G : SimpleGraph V) [DecidableRel G.Adj] (z : V)
+    (bip : (G.induce {x | x ≠ z}).IsBipartite)
+    (few : ((G.neighborFinset z).filter (fun x => G.degree x = 3)).card ≤ 7)
+    (minimum : ∀ v, 3 ≤ G.degree v) (size : Fintype.card V ≤ 64)
+    (checked : Erdos64SmallEnumeration.FiniteClaim 21) :
+    cycleGraph 4 ⊑ G ∨ cycleGraph 8 ⊑ G ∨ cycleGraph 16 ⊑ G ∨ cycleGraph 32 ⊑ G := by
+  exact of_cubic_neighbor_bounds G z bip (Or.inr ⟨size,few⟩) minimum (by omega) checked
 
 theorem of_cubic_apex (G : SimpleGraph V) [DecidableRel G.Adj] (z : V)
     (bip : (G.induce {x | x ≠ z}).IsBipartite) (cubic : G.degree z ≤ 3)
@@ -285,5 +420,13 @@ theorem of_cubic_apex (G : SimpleGraph V) [DecidableRel G.Adj] (z : V)
     cycleGraph 4 ⊑ G ∨ cycleGraph 8 ⊑ G ∨ cycleGraph 16 ⊑ G ∨ cycleGraph 32 ⊑ G := by
   apply of_few_cubic_neighbors G z bip _ minimum size checked
   exact (card_filter_le ..).trans ((G.card_neighborFinset_eq_degree z).le.trans cubic)
+
+theorem of_apex_degree_le_seven (G : SimpleGraph V) [DecidableRel G.Adj] (z : V)
+    (bip : (G.induce {x | x ≠ z}).IsBipartite) (degree : G.degree z ≤ 7)
+    (minimum : ∀ v, 3 ≤ G.degree v) (size : Fintype.card V ≤ 64)
+    (checked : Erdos64SmallEnumeration.FiniteClaim 21) :
+    cycleGraph 4 ⊑ G ∨ cycleGraph 8 ⊑ G ∨ cycleGraph 16 ⊑ G ∨ cycleGraph 32 ⊑ G := by
+  apply of_seven_cubic_neighbors G z bip _ minimum size checked
+  exact (card_filter_le ..).trans ((G.card_neighborFinset_eq_degree z).le.trans degree)
 
 end Erdos64SmallDefectIndependent

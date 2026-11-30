@@ -1,0 +1,5 @@
+{
+  "formal-conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean-toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

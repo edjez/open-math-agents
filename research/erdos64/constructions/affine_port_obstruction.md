@@ -20,7 +20,7 @@ Here g acts by x ↦ ax + 1, G is its inverse, and t acts by x ↦ −x. Startin
 | 29 | 3 | 812 | `ggtgggtGGGGtGt` | `ggtGtGtGtGtgtg` |
 | 37 | 5 | 1,332 | `ggtGGtgggtGGGt` | `ggtGtGtggtGtGt` |
 
-The Python certificate checks that each word visits fourteen distinct vertices before returning to the identity, and verifies each omitted-generator count. It reconstructs all three graph6 files byte-for-byte in the author’s labeling. The general translation-counting identity and the deduction that one translate has at most four outside marks are also verified in Lean. [Python certificate](affine_port_obstruction.py) · [Lean proof](../lean/Erdos64CayleyPorts.lean)
+The Python certificate checks that each word visits fourteen distinct vertices before returning to the identity, and verifies each omitted-generator count. It reconstructs all three graph6 files byte-for-byte in the author’s labeling. Lean verifies the general translation-counting identity, the deduction that one translate has at most four outside marks, and the closure, distinct prefix vertices, and actual omitted-port counts of all six explicit words. The six concrete checks use kernel reduction. [Python certificate](affine_port_obstruction.py) · [Lean proof](../lean/Erdos64CayleyPorts.lean)
 
 ```sh
 python3 affine_port_obstruction.py

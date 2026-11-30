@@ -40,7 +40,7 @@ theorem majority_of_smaller {V L R : Type u} [Fintype V] [Fintype L] [Fintype R]
   exact lift (2^k) lower copy
 
 /-- The strict cut inequality in any minimum-order counterexample. -/
-theorem strict_cut {V : Type u} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+theorem strict_cut {V : Type u} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (bad : ¬ ∃ k : ℕ, 2 ≤ k ∧ cycleGraph (2^k) ⊑ G)
     (small : ∀ (W : Type u) [Fintype W] (Q : SimpleGraph W) [DecidableRel Q.Adj],
       Fintype.card W < Fintype.card V → 3 ≤ Q.minDegree →

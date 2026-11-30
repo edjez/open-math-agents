@@ -1,0 +1,10 @@
+K2,3: two labelled kind patterns; shared exterior neighbor excluded; 36 port identifications.
+Squares: 16 labelled cases, 12 transit classes, 5 triangle and 9 quadrilateral transit multisets survive.
+1 squares: 0 simple supports with the doubled matching fixed; 0 survivors.
+2 squares: 0 simple supports with the doubled matching fixed; 0 survivors.
+3 squares: 0 simple supports with the doubled matching fixed; 0 survivors.
+4 squares: 1 simple supports with the doubled matching fixed; 0 survivors.
+5 squares: 3 simple supports with the doubled matching fixed; 0 survivors.
+6 squares: 50 simple supports with the doubled matching fixed; 0 survivors.
+7 squares: 825 simple supports with the doubled matching fixed; 0 survivors.
+Positive control: the 26-vertex girth-six quotient passes these local constraints.

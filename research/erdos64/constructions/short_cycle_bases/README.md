@@ -1,5 +1,7 @@
 # Short theta subgraphs in five-cell expansions
 
+## Lean checks
+
 Lean checks two local obstructions in the Erdős–Gyárfás five-cell construction. If the cubic base contains a diamond, or three internally disjoint paths of lengths 1, 3 and 3 with common endpoints, the expanded graph contains a cycle of length 4, 8, 16 or 32. The result applies to every allowed choice and orientation of the cells.
 
 If the base contains a copy of the complete bipartite graph K₂,₃ and the expansion avoids these four lengths, exactly one of its two degree-three branch vertices carries a triangle cell. The other four cells are singletons. The three tips have distinct exterior neighbors. The union contains a port-preserving injective image of the symmetric seven-vertex cell. The formal conclusions concern these local subgraphs. [Five-cell construction and census](../cubic_bases_30/)
@@ -13,3 +15,5 @@ A second argument covers every cubic base on at most 30 vertices that has a span
 For an avoiding assignment, the forced K₂,₃ pattern can be contracted to one symmetric seven-vertex cell. The base stays simple and cubic and loses four vertices. Matching the three ports gives an isomorphism of the full expanded graphs, preserving every cycle length. This global step is given as a written proof. [Contraction argument](global_k23_contraction.md)
 
 The [source and replay bundle](erdos64-short-cycle-bases.tar.gz) includes the earlier Lean modules, the finite transit tables, the small high-girth censuses, and all 25 native solver receipts. Its SHA-256 is `bb6bd0eed2aabe260131b9fe1f70dcd7c7530c8cfa60a4085d5f27acae236e26`.
+
+An independent Python checker rebuilt the five cell graphs and ruled out all 879 labelled quotient supports considered on at most seven squares. It also reproduced all 36 labellings in the port-preserving contraction. [Independent audit and replay](independent_audit/)

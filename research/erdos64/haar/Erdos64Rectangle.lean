@@ -1,4 +1,5 @@
 import Erdos64Haar
+import Erdos64Defects
 import Mathlib.Data.Fin.VecNotation
 
 /-! A four-cell L of locally commuting shifts forces a cycle of length 4, 8, or 16. -/
@@ -938,5 +939,16 @@ theorem abelianHaar {A : Type*} [AddCommGroup A] (u v : A)
   change HasDyadicCycle (graph0 U V)
   exact graph0_ofLocalCommutation U V hU hV (hnz u hu) (hnz v hv) hUV 0 (commute 0)
     (commute (V 0)) (commute (V (V 0))) (commute (U 0))
+
+open Classical in
+/-- Avoiding all three dyadic lengths forces noncommutation at at least one fourth of the labels. -/
+theorem many_noncommuting_labels [Fintype I] (U V : Equiv.Perm I)
+    (hidU : ∀ i, i ≠ U i) (hidV : ∀ i, i ≠ V i) (hUV : ∀ i, U i ≠ V i)
+    (avoid : ¬ HasDyadicCycle (graph0 U V)) :
+    Fintype.card I ≤ 4 * Fintype.card {i // ¬ Erdos64Defects.commutesAt U V i} := by
+  apply Erdos64Defects.four_sites U V
+  rintro x ⟨hx, hxv, hxvv, hxu⟩
+  exact avoid (graph0_ofLocalCommutation U V U.injective V.injective hidU hidV hUV
+    x hx hxv hxvv hxu)
 
 end Erdos64Rectangle

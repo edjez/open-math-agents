@@ -1,5 +1,7 @@
 # Longest-path search for minimum degree three
 
+The unrestricted census has since been extended through **42** vertices. [Complete order-42 replay bundle](min_degree_42/README.md)
+
 **Finite result.** Every nonempty finite simple graph on at most 41 vertices and of minimum degree at least three contains a cycle of length 4, 8, 16 or 32.
 
 The [unmarked driver](verify_min_degree_paths.cpp) uses the [marked search engine](verify_marked_paths.cpp) with degree three required at every vertex. It chooses a longest path and explores exact deficit fillings at its certified endpoints. When a state has no deficient certified endpoint, the residual search may introduce vertices up to the ambient cap and never grants a degree-two allowance. The search arguments for mandatory neighbors and consecutive labels are given in the [marked census note](marked_paths.md).

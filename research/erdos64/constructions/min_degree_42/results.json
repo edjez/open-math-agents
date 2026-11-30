@@ -1,0 +1,42 @@
+{
+  "ambient_cap": 42,
+  "case_count": 42,
+  "compiler": "Apple Clang 21.0.0 (clang-2100.1.1.101), arm64-apple-darwin25.6.0",
+  "compiler_flags": [
+    "-std=c++17",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic"
+  ],
+  "binary_and_source_digests": {
+    "baseline": {
+      "longest_path_orders": "42",
+      "binary_sha256": "b314511593e66805e1f2e0cde2f7ba8a54f4d9573537b6660e46d83faf55ee14",
+      "engine_source_sha256": "ac9b938eb241fb888b6e6fdf215333b5e30da590d2dab2e852e000dbb7ee8ad3",
+      "driver_source_sha256": "7ec6f31805b0c511ad3db3b3f785c5086a5067d66e9329934a01e53333c1ee8e"
+    },
+    "fast": {
+      "longest_path_orders": "1\u201341",
+      "binary_sha256": "b0894bb0b8118fd8f8fb8de4bb3abc6fceeffe7b053886693acb477d265ba57c",
+      "engine_source_sha256": "fe86e9cb390eef0e3181a3656701aa090e52c0aa78a66a8e5f075fd9a8fd6cc1",
+      "driver_source_sha256": "7ec6f31805b0c511ad3db3b3f785c5086a5067d66e9329934a01e53333c1ee8e"
+    }
+  },
+  "totals": {
+    "pairs": 6801,
+    "calls": 225871223,
+    "expanded": 179806111,
+    "rebases": 46045971,
+    "memo": 1736,
+    "residual states": 506618,
+    "longer-path prunes": 25328
+  },
+  "timings": {
+    "path42_case_log_completed_utc": "2026-11-30T06:31:22.973928+00:00",
+    "paths01_to_41_native_exit_status": 0,
+    "paths01_to_41_real_seconds": 3424.26,
+    "paths01_to_41_user_seconds": 1495.49,
+    "paths01_to_41_sys_seconds": 3.79
+  }
+}

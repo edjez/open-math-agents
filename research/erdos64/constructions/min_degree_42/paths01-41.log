@@ -1,0 +1,226 @@
+started_utc 2026-11-30T05:45:18.633810+00:00
+command ERDOS64_TEST_REBASE_FUEL=0 /private/tmp/erdos64-pure-cap42-fast/verify-min-degree --also-32 --ambient 42 41 40 39 38 37 36 35 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34
+path 41: refuted 32 of 510 pairs, 16198555 calls
+path 41: refuted 64 of 510 pairs, 27515564 calls
+path 41: refuted 96 of 510 pairs, 33783629 calls
+path 41: refuted 128 of 510 pairs, 40867641 calls
+path 41: refuted 160 of 510 pairs, 49891864 calls
+path 41: refuted 192 of 510 pairs, 50626390 calls
+path 41: refuted 224 of 510 pairs, 51430002 calls
+path 41: refuted 256 of 510 pairs, 52243417 calls
+path 41: refuted 288 of 510 pairs, 52915470 calls
+path 41: refuted 320 of 510 pairs, 53648048 calls
+path 41: refuted 352 of 510 pairs, 53819300 calls
+path 41: refuted 384 of 510 pairs, 53934042 calls
+path 41: refuted 416 of 510 pairs, 54244242 calls
+path 41: refuted 448 of 510 pairs, 54293535 calls
+path 41: refuted 480 of 510 pairs, 54324305 calls
+path 41, ambient 42: ruled out, pairs 510, calls 54330458, expanded 43410133, memo 0, rebases 10916665, stored 0, residual roots 56015, residual states 124328, longer-path prunes 1161, excess prunes 3660
+path 40: refuted 32 of 480 pairs, 9409042 calls
+path 40: refuted 64 of 480 pairs, 16432766 calls
+path 40: refuted 96 of 480 pairs, 20957183 calls
+path 40: refuted 128 of 480 pairs, 27324123 calls
+path 40: refuted 160 of 480 pairs, 28392604 calls
+path 40: refuted 192 of 480 pairs, 29186027 calls
+path 40: refuted 224 of 480 pairs, 29931330 calls
+path 40: refuted 256 of 480 pairs, 30665261 calls
+path 40: refuted 288 of 480 pairs, 31175178 calls
+path 40: refuted 320 of 480 pairs, 31402902 calls
+path 40: refuted 352 of 480 pairs, 31563419 calls
+path 40: refuted 384 of 480 pairs, 31913590 calls
+path 40: refuted 416 of 480 pairs, 31952637 calls
+path 40: refuted 448 of 480 pairs, 31979978 calls
+path 40: refuted 480 of 480 pairs, 31986636 calls
+path 40, ambient 42: ruled out, pairs 480, calls 31986636, expanded 25604666, memo 0, rebases 6379716, stored 0, residual roots 33520, residual states 97440, longer-path prunes 2115, excess prunes 2254
+path 39: refuted 32 of 451 pairs, 5153286 calls
+path 39: refuted 64 of 451 pairs, 8750319 calls
+path 39: refuted 96 of 451 pairs, 12127861 calls
+path 39: refuted 128 of 451 pairs, 15069643 calls
+path 39: refuted 160 of 451 pairs, 15733531 calls
+path 39: refuted 192 of 451 pairs, 16323281 calls
+path 39: refuted 224 of 451 pairs, 17008375 calls
+path 39: refuted 256 of 451 pairs, 17230886 calls
+path 39: refuted 288 of 451 pairs, 17400890 calls
+path 39: refuted 320 of 451 pairs, 17535539 calls
+path 39: refuted 352 of 451 pairs, 17704810 calls
+path 39: refuted 384 of 451 pairs, 17751229 calls
+path 39: refuted 416 of 451 pairs, 17805296 calls
+path 39: refuted 448 of 451 pairs, 17813433 calls
+path 39, ambient 42: ruled out, pairs 451, calls 17813516, expanded 14147296, memo 0, rebases 3664889, stored 0, residual roots 16814, residual states 71860, longer-path prunes 6139, excess prunes 1332
+path 38: refuted 32 of 423 pairs, 3203001 calls
+path 38: refuted 64 of 423 pairs, 5136165 calls
+path 38: refuted 96 of 423 pairs, 7582972 calls
+path 38: refuted 128 of 423 pairs, 8206616 calls
+path 38: refuted 160 of 423 pairs, 8763243 calls
+path 38: refuted 192 of 423 pairs, 9351803 calls
+path 38: refuted 224 of 423 pairs, 9514316 calls
+path 38: refuted 256 of 423 pairs, 9628317 calls
+path 38: refuted 288 of 423 pairs, 9780938 calls
+path 38: refuted 320 of 423 pairs, 9813572 calls
+path 38: refuted 352 of 423 pairs, 9843418 calls
+path 38: refuted 384 of 423 pairs, 9884153 calls
+path 38: refuted 416 of 423 pairs, 9889200 calls
+path 38, ambient 42: ruled out, pairs 423, calls 9889679, expanded 7775464, memo 0, rebases 2113549, stored 0, residual roots 7261, residual states 42150, longer-path prunes 5465, excess prunes 666
+path 37: refuted 32 of 394 pairs, 1963817 calls
+path 37: refuted 64 of 394 pairs, 3130263 calls
+path 37: refuted 96 of 394 pairs, 4316135 calls
+path 37: refuted 128 of 394 pairs, 4660504 calls
+path 37: refuted 160 of 394 pairs, 5104205 calls
+path 37: refuted 192 of 394 pairs, 5331955 calls
+path 37: refuted 224 of 394 pairs, 5450831 calls
+path 37: refuted 256 of 394 pairs, 5526582 calls
+path 37: refuted 288 of 394 pairs, 5631329 calls
+path 37: refuted 320 of 394 pairs, 5655815 calls
+path 37: refuted 352 of 394 pairs, 5687773 calls
+path 37: refuted 384 of 394 pairs, 5696996 calls
+path 37, ambient 42: ruled out, pairs 394, calls 5698107, expanded 4451673, memo 0, rebases 1246241, stored 0, residual roots 4415, residual states 28173, longer-path prunes 4355, excess prunes 193
+path 36: refuted 32 of 368 pairs, 1300830 calls
+path 36: refuted 64 of 368 pairs, 2152989 calls
+path 36: refuted 96 of 368 pairs, 2521984 calls
+path 36: refuted 128 of 368 pairs, 3060709 calls
+path 36: refuted 160 of 368 pairs, 3149226 calls
+path 36: refuted 192 of 368 pairs, 3276684 calls
+path 36: refuted 224 of 368 pairs, 3356063 calls
+path 36: refuted 256 of 368 pairs, 3473147 calls
+path 36: refuted 288 of 368 pairs, 3498149 calls
+path 36: refuted 320 of 368 pairs, 3523780 calls
+path 36: refuted 352 of 368 pairs, 3533797 calls
+path 36, ambient 42: ruled out, pairs 368, calls 3535908, expanded 2742803, memo 0, rebases 793018, stored 0, residual roots 2475, residual states 15416, longer-path prunes 2657, excess prunes 87
+path 35: refuted 32 of 343 pairs, 740865 calls
+path 35: refuted 64 of 343 pairs, 1136441 calls
+path 35: refuted 96 of 343 pairs, 1398248 calls
+path 35: refuted 128 of 343 pairs, 1699810 calls
+path 35: refuted 160 of 343 pairs, 1806151 calls
+path 35: refuted 192 of 343 pairs, 1881060 calls
+path 35: refuted 224 of 343 pairs, 1967861 calls
+path 35: refuted 256 of 343 pairs, 2002637 calls
+path 35: refuted 288 of 343 pairs, 2049269 calls
+path 35: refuted 320 of 343 pairs, 2057814 calls
+path 35, ambient 42: ruled out, pairs 343, calls 2060690, expanded 1562217, memo 0, rebases 498449, stored 0, residual roots 1139, residual states 6492, longer-path prunes 1389, excess prunes 24
+path 1, ambient 42: ruled out, pairs 0, calls 1, expanded 1, memo 0, rebases 0, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 2, ambient 42: ruled out, pairs 0, calls 0, expanded 0, memo 0, rebases 0, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 3, ambient 42: ruled out, pairs 0, calls 0, expanded 0, memo 0, rebases 0, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 4, ambient 42: ruled out, pairs 0, calls 0, expanded 0, memo 0, rebases 0, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 5, ambient 42: ruled out, pairs 0, calls 0, expanded 0, memo 0, rebases 0, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 6, ambient 42: ruled out, pairs 2, calls 2, expanded 2, memo 0, rebases 0, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 7, ambient 42: ruled out, pairs 4, calls 4, expanded 3, memo 0, rebases 1, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 8, ambient 42: ruled out, pairs 4, calls 4, expanded 4, memo 0, rebases 0, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 9, ambient 42: ruled out, pairs 6, calls 6, expanded 5, memo 0, rebases 1, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 10, ambient 42: ruled out, pairs 11, calls 21, expanded 11, memo 0, rebases 10, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 11, ambient 42: ruled out, pairs 15, calls 22, expanded 14, memo 0, rebases 8, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 12, ambient 42: ruled out, pairs 20, calls 56, expanded 35, memo 0, rebases 21, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 13, ambient 42: ruled out, pairs 26, calls 97, expanded 58, memo 0, rebases 39, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 14: refuted 32 of 34 pairs, 177 calls
+path 14, ambient 42: ruled out, pairs 34, calls 185, expanded 100, memo 0, rebases 85, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 15: refuted 32 of 42 pairs, 251 calls
+path 15, ambient 42: ruled out, pairs 42, calls 333, expanded 196, memo 0, rebases 137, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 16: refuted 32 of 42 pairs, 307 calls
+path 16, ambient 42: ruled out, pairs 42, calls 414, expanded 251, memo 0, rebases 163, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 17: refuted 32 of 50 pairs, 332 calls
+path 17, ambient 42: ruled out, pairs 50, calls 503, expanded 272, memo 0, rebases 231, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 18: refuted 32 of 61 pairs, 505 calls
+path 18, ambient 42: ruled out, pairs 61, calls 900, expanded 465, memo 0, rebases 435, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 19: refuted 32 of 71 pairs, 525 calls
+path 19: refuted 64 of 71 pairs, 1082 calls
+path 19, ambient 42: ruled out, pairs 71, calls 1178, expanded 645, memo 0, rebases 533, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 20: refuted 32 of 82 pairs, 981 calls
+path 20: refuted 64 of 82 pairs, 1623 calls
+path 20, ambient 42: ruled out, pairs 82, calls 1942, expanded 1104, memo 0, rebases 838, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 21: refuted 32 of 94 pairs, 1105 calls
+path 21: refuted 64 of 94 pairs, 2034 calls
+path 21, ambient 42: ruled out, pairs 94, calls 2660, expanded 1573, memo 0, rebases 1087, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 22: refuted 32 of 109 pairs, 2116 calls
+path 22: refuted 64 of 109 pairs, 3275 calls
+path 22: refuted 96 of 109 pairs, 4287 calls
+path 22, ambient 42: ruled out, pairs 109, calls 4505, expanded 2697, memo 0, rebases 1808, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 23: refuted 32 of 123 pairs, 2600 calls
+path 23: refuted 64 of 123 pairs, 4692 calls
+path 23: refuted 96 of 123 pairs, 6086 calls
+path 23, ambient 42: ruled out, pairs 123, calls 6772, expanded 4140, memo 0, rebases 2632, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 24: refuted 32 of 138 pairs, 3533 calls
+path 24: refuted 64 of 138 pairs, 6671 calls
+path 24: refuted 96 of 138 pairs, 9164 calls
+path 24: refuted 128 of 138 pairs, 10433 calls
+path 24, ambient 42: ruled out, pairs 138, calls 10675, expanded 6808, memo 0, rebases 3867, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 25: refuted 32 of 154 pairs, 6075 calls
+path 25: refuted 64 of 154 pairs, 10178 calls
+path 25: refuted 96 of 154 pairs, 12972 calls
+path 25: refuted 128 of 154 pairs, 14741 calls
+path 25, ambient 42: ruled out, pairs 154, calls 15613, expanded 10153, memo 0, rebases 5460, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 26: refuted 32 of 171 pairs, 10769 calls
+path 26: refuted 64 of 171 pairs, 14876 calls
+path 26: refuted 96 of 171 pairs, 19540 calls
+path 26: refuted 128 of 171 pairs, 22223 calls
+path 26: refuted 160 of 171 pairs, 24428 calls
+path 26, ambient 42: ruled out, pairs 171, calls 24874, expanded 16335, memo 0, rebases 8539, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+path 27: refuted 32 of 189 pairs, 14861 calls
+path 27: refuted 64 of 189 pairs, 26194 calls
+path 27: refuted 96 of 189 pairs, 31069 calls
+path 27: refuted 128 of 189 pairs, 34613 calls
+path 27: refuted 160 of 189 pairs, 38335 calls
+path 27, ambient 42: ruled out, pairs 189, calls 39564, expanded 26830, memo 0, rebases 12734, stored 0, residual roots 4, residual states 17, longer-path prunes 4, excess prunes 0
+path 28: refuted 32 of 208 pairs, 26741 calls
+path 28: refuted 64 of 208 pairs, 45294 calls
+path 28: refuted 96 of 208 pairs, 55565 calls
+path 28: refuted 128 of 208 pairs, 60631 calls
+path 28: refuted 160 of 208 pairs, 63841 calls
+path 28: refuted 192 of 208 pairs, 67580 calls
+path 28, ambient 42: ruled out, pairs 208, calls 68499, expanded 48099, memo 0, rebases 20400, stored 0, residual roots 15, residual states 80, longer-path prunes 25, excess prunes 0
+path 29: refuted 32 of 228 pairs, 43959 calls
+path 29: refuted 64 of 228 pairs, 67444 calls
+path 29: refuted 96 of 228 pairs, 84839 calls
+path 29: refuted 128 of 228 pairs, 95909 calls
+path 29: refuted 160 of 228 pairs, 102276 calls
+path 29: refuted 192 of 228 pairs, 107344 calls
+path 29: refuted 224 of 228 pairs, 109223 calls
+path 29, ambient 42: ruled out, pairs 228, calls 109372, expanded 78010, memo 0, rebases 31362, stored 0, residual roots 42, residual states 383, longer-path prunes 112, excess prunes 0
+path 30: refuted 32 of 250 pairs, 66986 calls
+path 30: refuted 64 of 250 pairs, 111696 calls
+path 30: refuted 96 of 250 pairs, 144640 calls
+path 30: refuted 128 of 250 pairs, 162533 calls
+path 30: refuted 160 of 250 pairs, 171756 calls
+path 30: refuted 192 of 250 pairs, 176207 calls
+path 30: refuted 224 of 250 pairs, 183422 calls
+path 30, ambient 42: ruled out, pairs 250, calls 184611, expanded 132993, memo 0, rebases 51617, stored 0, residual roots 45, residual states 299, longer-path prunes 89, excess prunes 1
+path 31: refuted 32 of 272 pairs, 110743 calls
+path 31: refuted 64 of 272 pairs, 188288 calls
+path 31: refuted 96 of 272 pairs, 230085 calls
+path 31: refuted 128 of 272 pairs, 262999 calls
+path 31: refuted 160 of 272 pairs, 287788 calls
+path 31: refuted 192 of 272 pairs, 302074 calls
+path 31: refuted 224 of 272 pairs, 309659 calls
+path 31: refuted 256 of 272 pairs, 316066 calls
+path 31, ambient 42: ruled out, pairs 272, calls 317063, expanded 232904, memo 0, rebases 84156, stored 0, residual roots 126, residual states 686, longer-path prunes 188, excess prunes 3
+path 32: refuted 32 of 272 pairs, 170600 calls
+path 32: refuted 64 of 272 pairs, 295860 calls
+path 32: refuted 96 of 272 pairs, 359794 calls
+path 32: refuted 128 of 272 pairs, 436734 calls
+path 32: refuted 160 of 272 pairs, 469415 calls
+path 32: refuted 192 of 272 pairs, 488388 calls
+path 32: refuted 224 of 272 pairs, 504976 calls
+path 32: refuted 256 of 272 pairs, 510474 calls
+path 32, ambient 42: ruled out, pairs 272, calls 511605, expanded 384491, memo 0, rebases 127107, stored 0, residual roots 191, residual states 954, longer-path prunes 298, excess prunes 7
+path 33: refuted 32 of 294 pairs, 279500 calls
+path 33: refuted 64 of 294 pairs, 432126 calls
+path 33: refuted 96 of 294 pairs, 546675 calls
+path 33: refuted 128 of 294 pairs, 616534 calls
+path 33: refuted 160 of 294 pairs, 688837 calls
+path 33: refuted 192 of 294 pairs, 718549 calls
+path 33: refuted 224 of 294 pairs, 754766 calls
+path 33: refuted 256 of 294 pairs, 763283 calls
+path 33: refuted 288 of 294 pairs, 767280 calls
+path 33, ambient 42: ruled out, pairs 294, calls 767501, expanded 574595, memo 0, rebases 192899, stored 0, residual roots 342, residual states 1744, longer-path prunes 524, excess prunes 7
+path 34: refuted 32 of 319 pairs, 482161 calls
+path 34: refuted 64 of 319 pairs, 706501 calls
+path 34: refuted 96 of 319 pairs, 929934 calls
+path 34: refuted 128 of 319 pairs, 1034482 calls
+path 34: refuted 160 of 319 pairs, 1138570 calls
+path 34: refuted 192 of 319 pairs, 1159557 calls
+path 34: refuted 224 of 319 pairs, 1193334 calls
+path 34: refuted 256 of 319 pairs, 1234676 calls
+path 34: refuted 288 of 319 pairs, 1243103 calls
+path 34, ambient 42: ruled out, pairs 319, calls 1245742, expanded 943215, memo 0, rebases 302521, stored 0, residual roots 568, residual states 3125, longer-path prunes 807, excess prunes 6
+real 3424.26
+user 1495.49
+sys 3.79
+native_exit_status 0

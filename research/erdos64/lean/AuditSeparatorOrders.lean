@@ -1,0 +1,7 @@
+import Erdos64SeparatorOrders
+#print axioms Erdos64TwoCore.prune_exempt
+#print axioms Erdos64SeparatorOrders.side_order
+#print axioms Erdos64SeparatorOrders.cut_order
+#print axioms Erdos64SeparatorOrders.checked_one
+#print axioms Erdos64SeparatorOrders.edge_side_order
+#print axioms Erdos64SeparatorOrders.edge_cut_order

@@ -1,0 +1,272 @@
+--- verify_marked_paths.cpp
++++ verify_marked_paths.cpp
+@@ -11,6 +11,7 @@
+ #include <unordered_set>
+ #include <vector>
+ 
++int pure_rebase_fuel = 1500;
+ using Bits = std::uint64_t;
+ using Path = std::array<std::uint8_t, 63>;
+ 
+@@ -40,6 +41,11 @@
+     std::vector<Bits> choices;
+     bool reused = false;
+     bool long_cycle = false;
++    Bits singles = 0;
++
++    std::size_t size() const {
++        return choices.size() + __builtin_popcountll(singles);
++    }
+ };
+ 
+ template<std::size_t words>
+@@ -58,6 +64,8 @@
+     std::array<Bits, 63> adjacency{};
+     std::array<Bits, 63> proven_pairs{};
+     Bits excess = 0;
++    Bits chord_ends = 0;
++    std::vector<Bits> long_table;
+     Key key{};
+     std::unordered_set<Key, KeyHash> closed;
+     bool has_pair = false;
+@@ -81,19 +89,27 @@
+           edge_minimal(minimal), marked(with_mark), also32(with32), rotation32(rotated32),
+           defer_seeds(defer) {
+         for (int i = 0; i + 1 < n; ++i) toggle(i, i + 1);
++        if (also32 && n >= 32) precompute_long_paths();
+     }
+ 
+     void toggle(int u, int v) {
+         adjacency[u] ^= bit(v);
+         adjacency[v] ^= bit(u);
++        if (also32 && n >= 32 && u < n && v < n && std::abs(u - v) > 1) {
++            chord_ends &= ~(bit(u) | bit(v));
++            if (adjacency[u] & labels & ~straight_neighbors(u)) chord_ends |= bit(u);
++            if (adjacency[v] & labels & ~straight_neighbors(v)) chord_ends |= bit(v);
++        }
+         if (edge_minimal) {
+             excess &= ~(bit(u) | bit(v));
+             if (__builtin_popcountll(adjacency[u]) > 3) excess |= bit(u);
+             if (__builtin_popcountll(adjacency[v]) > 3) excess |= bit(v);
+         }
+-        const int a = std::max(u, v), b = std::min(u, v);
+-        const int pos = a * (a - 1) / 2 + b;
+-        key[pos / 64] ^= std::uint64_t{1} << (pos % 64);
++        if (marked) {
++            const int a = std::max(u, v), b = std::min(u, v);
++            const int pos = a * (a - 1) / 2 + b;
++            key[pos / 64] ^= std::uint64_t{1} << (pos % 64);
++        }
+     }
+ 
+     void toggle_group(int u, Bits group) {
+@@ -105,6 +121,10 @@
+         if (lengths & 1) wanted &= ~bit(u);
+         if (!left || !wanted) return;
+         Bits edges = adjacency[u] & ~used;
++        if (left == 1) {
++            if (lengths & 2) wanted &= ~edges;
++            return;
++        }
+         while (edges && wanted) {
+             const int v = pop(edges);
+             path_hits(v, used | bit(v), left - 1, lengths >> 1, wanted);
+@@ -129,27 +149,52 @@
+         return (bit(std::max(a, b) + 1) - 1) ^ (bit(std::min(a, b)) - 1);
+     }
+ 
++    Bits straight_neighbors(int u) const {
++        return (u ? bit(u - 1) : 0) | (u + 1 < n ? bit(u + 1) : 0);
++    }
++
++    std::size_t long_index(int length, int start, int a, int b) const {
++        return ((length - 30) * n * n + start * n + a) * n + b;
++    }
++
++    void precompute_long_paths() {
++        long_table.resize(2 * n * n * n);
++        for (int length : {30, 31})
++            for (int start = 0; start < n; ++start)
++                for (int a = 0; a < n; ++a) {
++                    const int remaining = length - std::abs(start - a) - 1;
++                    if (remaining < 0) continue;
++                    const Bits first = interval(start, a);
++                    for (int b = 0; b < n; ++b) {
++                        if (first & bit(b)) continue;
++                        Bits ends = 0;
++                        for (int end : {b - remaining, b + remaining})
++                            if (end >= 0 && end < n && !(first & interval(b, end)))
++                                ends |= bit(end);
++                        long_table[long_index(length, start, a, b)] = ends;
++                    }
++                }
++    }
++
+     // Length-30/31 paths are optional pruning evidence. Inspect paths that
+     // use the numbered path and at most one of the known chords.
+     void long_hits(int start, Bits excluded, int length, Bits& wanted) const {
+         if (!also32 || n < 32 || start >= n || !wanted) return;
+-        auto record = [&](int end, Bits segment, Bits used) {
+-            if (end >= 0 && end < n && !(segment & used)) wanted &= ~bit(end);
+-        };
+         for (int end : {start - length, start + length})
+-            if (end >= 0 && end < n) record(end, interval(start, end), excluded);
+-        for (int a = 0; a < n && wanted; ++a) {
+-            const int remaining = length - std::abs(start - a) - 1;
+-            if (remaining < 0) continue;
+-            const Bits first = interval(start, a);
+-            if (first & excluded) continue;
+-            const Bits used = first | excluded;
+-            const Bits base = (a ? bit(a - 1) : 0) | (a + 1 < n ? bit(a + 1) : 0);
+-            Bits chords = adjacency[a] & labels & ~(base | used);
+-            while (chords) {
++            if (end >= 0 && end < n && !(interval(start, end) & excluded)) wanted &= ~bit(end);
++        for (Bits starts = chord_ends; starts && wanted;) {
++            const int a = pop(starts);
++            if (excluded && (interval(start, a) & excluded)) continue;
++            Bits chords = adjacency[a] & labels & ~straight_neighbors(a);
++            const Bits* ends_from_chord = &long_table[long_index(length, start, a, 0)];
++            while (chords && wanted) {
+                 const int b = pop(chords);
+-                for (int end : {b - remaining, b + remaining})
+-                    if (end >= 0 && end < n) record(end, interval(b, end), used);
++                const Bits ends = ends_from_chord[b];
++                if (!excluded) wanted &= ~ends;
++                else for (Bits relevant = ends & wanted; relevant;) {
++                    const int end = pop(relevant);
++                    if (!(interval(b, end) & excluded)) wanted &= ~bit(end);
++                }
+             }
+         }
+     }
+@@ -160,7 +205,7 @@
+         path_hits(u, bit(u), std::min(15, n - 1), bit(3) | bit(7) | bit(15), candidates);
+         long_hits(u, 0, 31, candidates);
+         if (deficit(u) == 1) {
+-            while (candidates) result.choices.push_back(bit(pop(candidates)));
++            result.singles = candidates;
+         } else {
+             while (candidates) {
+                 const int a = pop(candidates);
+@@ -185,7 +230,7 @@
+     }
+ 
+     static void improve(Neighborhood& best, Neighborhood other) {
+-        if (best.vertex < 0 || other.choices.size() < best.choices.size()) best = std::move(other);
++        if (best.vertex < 0 || other.size() < best.size()) best = std::move(other);
+     }
+ 
+     // Enumerate genuine spanning paths by prefix rotations. The cap only
+@@ -193,10 +238,12 @@
+     Neighborhood select(bool try_reuse = false) const {
+         Path straight{};
+         for (int i = 0; i < n; ++i) straight[i] = i;
+-        std::vector<Path> queue{straight};
++        std::array<Path, 100> queue;
++        queue[0] = straight;
++        std::size_t count = 1;
+         Bits seen_ends = 0;
+         Neighborhood best;
+-        for (std::size_t i = 0; i < queue.size() && i < 100; ++i) {
++        for (std::size_t i = 0; i < count; ++i) {
+             Path path = queue[i];
+             if (rotation32) {
+                 for (int j = 0; j + 31 < n; ++j)
+@@ -211,7 +258,7 @@
+                     if (deficit(u) > 0) {
+                         const Bits rotated_block = rotation32 && n >= 32 ? bit(path[31]) : 0;
+                         improve(best, extensions(u, rotated_block));
+-                        if (best.choices.empty()) return best;
++                        if (best.size() == 0) return best;
+                     }
+                 }
+                 for (int j = 2; j < n; ++j) {
+@@ -219,8 +266,9 @@
+                     Path next = path;
+                     std::reverse(next.begin(), next.begin() + j);
+                     if (next[0] > next[n - 1]) std::reverse(next.begin(), next.begin() + n);
+-                    if (queue.size() < 100 && std::find(queue.begin(), queue.end(), next) == queue.end())
+-                        queue.push_back(next);
++                    const auto end = queue.begin() + count;
++                    if (count < queue.size() && std::find(queue.begin(), end, next) == end)
++                        queue[count++] = next;
+                 }
+                 std::reverse(path.begin(), path.begin() + n);
+             }
+@@ -257,7 +305,7 @@
+ 
+     bool rebase() const {
+         Path path{};
+-        int fuel = 1500;
++        int fuel = marked ? 1500 : pure_rebase_fuel;
+         if (marked || __builtin_popcountll(adjacency[0]) == 1)
+             return find_rebase(path, 1, bit(0), fuel);
+ 
+@@ -266,7 +314,7 @@
+         for (int minimum : {2, 3}) {
+             for (int u = 0; u < n && fuel; ++u) {
+                 if (std::min(3, __builtin_popcountll(adjacency[u])) != minimum) continue;
+-                const int budget = std::min(fuel, 200);
++                const int budget = std::min(fuel, (pure_rebase_fuel+7)/8);
+                 int local = budget;
+                 path[0] = u;
+                 if (find_rebase(path, 1, bit(u), local)) return true;
+@@ -397,7 +445,7 @@
+ 
+     void remember_closed() {
+         // Memoization is optional. Bound its memory independently of the order.
+-        if (closed.size() < 1000000) closed.insert(key);
++        if (marked && closed.size() < 1000000) closed.insert(key);
+     }
+ 
+     bool visit() {
+@@ -407,7 +455,7 @@
+             ++excess_prunes;
+             return true;
+         }
+-        if (closed.count(key)) {
++        if (marked && closed.count(key)) {
+             ++memo;
+             return true;
+         }
+@@ -424,7 +472,7 @@
+             return true;
+         }
+         if (step.reused ||
+-            (!marked && can_rebase && (step.vertex < 0 || !step.choices.empty()) && rebase())) {
++            (!marked && can_rebase && (step.vertex < 0 || step.size() != 0) && rebase())) {
+             ++rebased;
+             remember_closed();
+             return true;
+@@ -436,6 +484,13 @@
+             remember_closed();
+             return true;
+         }
++        for (Bits neighbors = step.singles; neighbors;) {
++            const int v = pop(neighbors);
++            toggle(step.vertex, v);
++            const bool ruled_out = visit();
++            toggle(step.vertex, v);
++            if (!ruled_out) return false;
++        }
+         for (Bits group : step.choices) {
+             toggle_group(step.vertex, group);
+             const bool ruled_out = visit();
+@@ -459,7 +514,7 @@
+             toggle_group(endpoint, group);
+             const Neighborhood next = select();
+             const auto score = next.long_cycle ? std::size_t{0}
+-                : next.vertex < 0 ? std::size_t{1000} : next.choices.size();
++                : next.vertex < 0 ? std::size_t{1000} : next.size();
+             ranks.emplace_back(score, group);
+             toggle_group(endpoint, group);
+         }
+@@ -523,6 +578,8 @@
+ }
+ 
+ int degree_paths_main(int argc, char** argv, bool marked) {
++    if (const char* test_fuel = std::getenv("ERDOS64_TEST_REBASE_FUEL"))
++        pure_rebase_fuel = std::atoi(test_fuel);
+     bool use_rebase = true;
+     bool edge_minimal = !marked;
+     bool also32 = false;

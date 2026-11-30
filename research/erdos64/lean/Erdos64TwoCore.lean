@@ -22,11 +22,12 @@ private theorem remove_non_neighbor {X : Type u} [Fintype X] (G : SimpleGraph X)
   rw [eq] at h
   exact (by simpa only [card_map, card_neighborFinset_eq_degree] using congrArg Finset.card h)
 
-private theorem prune (n : ℕ) : ∀ {X : Type u} [Fintype X] (G : SimpleGraph X) [DecidableRel G.Adj]
-    (D : Finset X), Fintype.card X = n → 3 ≤ n → D.card ≤ 2 →
+/-- Removing isolated vertices and leaves preserves a budget of at most two exceptional vertices. -/
+theorem prune_exempt (t : ℕ) (small : t ≤ 2) (n : ℕ) : ∀ {X : Type u} [Fintype X] (G : SimpleGraph X) [DecidableRel G.Adj]
+    (D : Finset X), Fintype.card X = n → 3 ≤ n → D.card ≤ t →
     (∀ x ∉ D, 3 ≤ G.degree x) →
     ∃ (W : Type u) (_ : Fintype W) (H : SimpleGraph W) (_ : DecidableRel H.Adj) (M : Finset W),
-      3 ≤ Fintype.card W ∧ M.card ≤ 2 ∧ (∀ w, 2 ≤ H.degree w) ∧
+      3 ≤ Fintype.card W ∧ M.card ≤ t ∧ (∀ w, 2 ≤ H.degree w) ∧
       (∀ w ∉ M, 3 ≤ H.degree w) ∧ H ⊑ G := by
   induction n using Nat.strong_induction_on with
   | h n ih =>
@@ -45,13 +46,14 @@ private theorem prune (n : ℕ) : ∀ {X : Type u} [Fintype X] (G : SimpleGraph 
     let H := G.induce {y | y ≠ v}
     let E := (D.erase v) ∪ G.neighborFinset v
     let M : Finset Y := univ.filter (fun y => y.val ∈ E)
-    have bound : M.card ≤ 2 := by
+    have bound : M.card ≤ t := by
       have le : M.card ≤ E.card := by
         apply card_le_card_of_injOn Subtype.val (fun y h => (mem_filter.mp h).2)
         exact fun _ _ _ _ eq => Subtype.ext eq
       have ue := card_union_le (D.erase v) (G.neighborFinset v)
       rw [card_erase_of_mem marked, card_neighborFinset_eq_degree] at ue
       change M.card ≤ (D.erase v ∪ G.neighborFinset v).card at le
+      have positive := card_pos.mpr (show D.Nonempty from ⟨v,marked⟩)
       omega
     have reg (y : Y) (hy : y ∉ M) : 3 ≤ H.degree y := by
       have no : y.val ∉ E := fun h => hy (mem_filter.mpr ⟨mem_univ _, h⟩)
@@ -76,7 +78,7 @@ theorem two_core_edge_bound {X : Type u} [Fintype X] (G : SimpleGraph X) [Decida
       3 ≤ Fintype.card W ∧ 3 * Fintype.card W ≤ 2 * B + 2 ∧ M.card ≤ 2 ∧
       (∀ w, 2 ≤ H.degree w) ∧ (∀ w ∉ M, 3 ≤ H.degree w) ∧ H ⊑ G := by
   classical
-  obtain ⟨W, fw, H, dh, M, sz, mc, lo, away, sub⟩ := prune _ G D rfl large cap normal
+  obtain ⟨W, fw, H, dh, M, sz, mc, lo, away, sub⟩ := prune_exempt 2 le_rfl _ G D rfl large cap normal
   obtain ⟨f⟩ := sub
   have hedge := Fintype.card_le_of_embedding f.mapEdgeSet
   rw [SimpleGraph.card_edgeSet, SimpleGraph.card_edgeSet] at hedge

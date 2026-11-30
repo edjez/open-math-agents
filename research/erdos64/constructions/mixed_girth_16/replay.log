@@ -1,0 +1,6 @@
+internal 7 [3, 5, 6, 7]
+internal 15 [3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15]
+gadgets {7: 241, 15: 461} vertices 8602 minimum crossing cycle 65 smallest dyadic cycle 128
+example base cycle lifting to 128, with interval ([700, 3, 697, 689, 667, 644, 536, 468, 225, 61, 213, 375, 577, 658, 676, 695], 65, 184)
+16 9828
+weighted cycles 4212 per omitted port 32 minimum even cycles 1404 minimum H15 395 order bound 8074

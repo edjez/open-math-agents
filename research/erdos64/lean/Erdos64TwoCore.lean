@@ -67,14 +67,13 @@ private theorem prune (n : ℕ) : ∀ {X : Type u} [Fintype X] (G : SimpleGraph 
       ih (n-1) (by omega) H M cardY (by omega) bound reg
     exact ⟨W, fw, Q, dq, T, sz, tc, lo, away, sub.trans (SimpleGraph.Embedding.induce _).isContained⟩
 
-/-- A finite simple graph with at most two marked vertices, at least three vertices
-and at most 31 edges contains a nonempty order-21 subgraph of minimum degree two
-with at most two degree-two vertices. Every unmarked input vertex must have degree three or more. -/
-theorem two_core_21 {X : Type u} [Fintype X] (G : SimpleGraph X) [DecidableRel G.Adj]
+/-- Pruning two marked receivers retains a graph of order at most (2B+2)/3
+when the original graph has at most B edges. -/
+theorem two_core_edge_bound {X : Type u} [Fintype X] (G : SimpleGraph X) [DecidableRel G.Adj]
     (D : Finset X) (large : 3 ≤ Fintype.card X) (cap : D.card ≤ 2)
-    (normal : ∀ x ∉ D, 3 ≤ G.degree x) (edges : G.edgeFinset.card ≤ 31) :
+    (normal : ∀ x ∉ D, 3 ≤ G.degree x) (B : ℕ) (edges : G.edgeFinset.card ≤ B) :
     ∃ (W : Type u) (_ : Fintype W) (H : SimpleGraph W) (_ : DecidableRel H.Adj) (M : Finset W),
-      3 ≤ Fintype.card W ∧ Fintype.card W ≤ 21 ∧ M.card ≤ 2 ∧
+      3 ≤ Fintype.card W ∧ 3 * Fintype.card W ≤ 2 * B + 2 ∧ M.card ≤ 2 ∧
       (∀ w, 2 ≤ H.degree w) ∧ (∀ w ∉ M, 3 ≤ H.degree w) ∧ H ⊑ G := by
   classical
   obtain ⟨W, fw, H, dh, M, sz, mc, lo, away, sub⟩ := prune _ G D rfl large cap normal
@@ -92,5 +91,18 @@ theorem two_core_21 {X : Type u} [Fintype X] (G : SimpleGraph X) [DecidableRel G
     simp [Nat.mul_comm]
   rw [total, H.sum_degrees_eq_twice_card_edges] at lower
   exact ⟨W, fw, H, dh, M, sz, by omega, mc, lo, away, ⟨f⟩⟩
+
+/-- A finite simple graph with at most two marked vertices, at least three vertices
+and at most 31 edges contains a nonempty order-21 subgraph of minimum degree two
+with at most two degree-two vertices. Every unmarked input vertex must have degree three or more. -/
+theorem two_core_21 {X : Type u} [Fintype X] (G : SimpleGraph X) [DecidableRel G.Adj]
+    (D : Finset X) (large : 3 ≤ Fintype.card X) (cap : D.card ≤ 2)
+    (normal : ∀ x ∉ D, 3 ≤ G.degree x) (edges : G.edgeFinset.card ≤ 31) :
+    ∃ (W : Type u) (_ : Fintype W) (H : SimpleGraph W) (_ : DecidableRel H.Adj) (M : Finset W),
+      3 ≤ Fintype.card W ∧ Fintype.card W ≤ 21 ∧ M.card ≤ 2 ∧
+      (∀ w, 2 ≤ H.degree w) ∧ (∀ w ∉ M, 3 ≤ H.degree w) ∧ H ⊑ G := by
+  obtain ⟨W,fw,H,dh,M,large',bound,marks,low,away,sub⟩ :=
+    two_core_edge_bound G D large cap normal 31 edges
+  exact ⟨W,fw,H,dh,M,large',by omega,marks,low,away,sub⟩
 
 end Erdos64TwoCore

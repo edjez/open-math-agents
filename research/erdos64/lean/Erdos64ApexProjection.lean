@@ -8,15 +8,14 @@ open Finset SimpleGraph
 open scoped Classical
 universe u
 
-/-- Project the selected pairs with two exempt receivers. Shielding their mutual edge
-guarantees an ordinary vertex in the graph before pruning. -/
-theorem project_two_exempt {V L R : Type u} [Fintype L] [Fintype R]
+/-- Select a two-defect projection using any finite supplier budget. -/
+theorem project_two_exempt_budget {V L R : Type u} [Fintype L] [Fintype R]
     (G : SimpleGraph V) (front : L ↪ V) (back : R ↪ V) (apart : ∀ l r, front l ≠ back r)
     (N : R → Finset L) (adjacent : ∀ r l, l ∈ N r → G.Adj (front l) (back r))
     (minimum : ∀ r, 3 ≤ (N r).card) (balance : Fintype.card L ≤ Fintype.card R + 1)
-    (u v : L) (different : u ≠ v) (cap : Fintype.card R ≤ 31) (no4 : ¬cycleGraph 4 ⊑ G) :
+    (u v : L) (different : u ≠ v) (no4 : ¬cycleGraph 4 ⊑ G) :
     ∃ (W : Type u) (_ : Fintype W) (H : SimpleGraph W) (_ : DecidableRel H.Adj) (M : Finset W),
-      3 ≤ Fintype.card W ∧ Fintype.card W ≤ 21 ∧ M.card ≤ 2 ∧
+      3 ≤ Fintype.card W ∧ 3 * Fintype.card W ≤ 2 * Fintype.card R + 2 ∧ M.card ≤ 2 ∧
       (∀ w, 2 ≤ H.degree w) ∧ (∀ w ∉ M, 3 ≤ H.degree w) ∧
       ∀ m, 3 ≤ m → cycleGraph m ⊑ H → cycleGraph (2*m) ⊑ G := by
   classical
@@ -98,22 +97,36 @@ theorem project_two_exempt {V L R : Type u} [Fintype L] [Fintype R]
         · exact (pairSize r h).le
         · simp [Finset.not_nonempty_iff_eq_empty.mp h]
       _ = _ := by simp [Nat.mul_comm]
-  have edges : Q.edgeFinset.card ≤ 31 := by
+  have edges : Q.edgeFinset.card ≤ Fintype.card R := by
     rw [Q.sum_degrees_eq_twice_card_edges] at total
     omega
   obtain ⟨W,fw,H,dh,Z,large',size,marks,two,reg,contained⟩ :=
-    Erdos64TwoCore.two_core_21 Q M large low normal edges
+    Erdos64TwoCore.two_core_edge_bound Q M large low normal (Fintype.card R) edges
   exact ⟨W,fw,H,dh,Z,large',size,marks,two,reg,
     fun m hm hc => lift m hm (hc.trans contained)⟩
 
-/-- Every square-free graph of minimum degree three on at most 64 vertices whose
-deletion of one vertex is bipartite projects to an order-21 graph with two marked
-degree defects. -/
-theorem apex_projection_64 {V : Type u} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
-    (z : V) (minimum : ∀ v, 3 ≤ G.degree v) (size : Fintype.card V ≤ 64)
-    (bip : (G.induce {x | x ≠ z}).IsBipartite) (no4 : ¬cycleGraph 4 ⊑ G) :
+/-- Project the selected pairs with two exempt receivers. Shielding their mutual edge
+guarantees an ordinary vertex in the graph before pruning. -/
+theorem project_two_exempt {V L R : Type u} [Fintype L] [Fintype R]
+    (G : SimpleGraph V) (front : L ↪ V) (back : R ↪ V) (apart : ∀ l r, front l ≠ back r)
+    (N : R → Finset L) (adjacent : ∀ r l, l ∈ N r → G.Adj (front l) (back r))
+    (minimum : ∀ r, 3 ≤ (N r).card) (balance : Fintype.card L ≤ Fintype.card R + 1)
+    (u v : L) (different : u ≠ v) (cap : Fintype.card R ≤ 31) (no4 : ¬cycleGraph 4 ⊑ G) :
     ∃ (W : Type u) (_ : Fintype W) (H : SimpleGraph W) (_ : DecidableRel H.Adj) (M : Finset W),
       3 ≤ Fintype.card W ∧ Fintype.card W ≤ 21 ∧ M.card ≤ 2 ∧
+      (∀ w, 2 ≤ H.degree w) ∧ (∀ w ∉ M, 3 ≤ H.degree w) ∧
+      ∀ m, 3 ≤ m → cycleGraph m ⊑ H → cycleGraph (2*m) ⊑ G := by
+  obtain ⟨W,fw,H,dh,M,large,bound,marks,low,ordinary,lift⟩ :=
+    project_two_exempt_budget G front back apart N adjacent minimum balance u v different no4
+  exact ⟨W,fw,H,dh,M,large,by omega,marks,low,ordinary,lift⟩
+
+/-- Deleting one vertex to make a graph bipartite gives a two-defect projection
+on at most (2 floor((|V|-1)/2) + 2)/3 vertices. Every cycle doubles in the host. -/
+theorem apex_projection_budget {V : Type u} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (z : V) (minimum : ∀ v, 3 ≤ G.degree v)
+    (bip : (G.induce {x | x ≠ z}).IsBipartite) (no4 : ¬cycleGraph 4 ⊑ G) :
+    ∃ (W : Type u) (_ : Fintype W) (H : SimpleGraph W) (_ : DecidableRel H.Adj) (M : Finset W),
+      3 ≤ Fintype.card W ∧ 3 * Fintype.card W ≤ 2 * ((Fintype.card V - 1) / 2) + 2 ∧ M.card ≤ 2 ∧
       (∀ w, 2 ≤ H.degree w) ∧ (∀ w ∉ M, 3 ≤ H.degree w) ∧
       ∀ m, 3 ≤ m → cycleGraph m ⊑ H → cycleGraph (2*m) ⊑ G := by
   classical
@@ -176,10 +189,26 @@ theorem apex_projection_64 {V : Type u} [Fintype V] (G : SimpleGraph V) [Decidab
   obtain ⟨U, _, nU⟩ := exists_subset_card_eq (s := (univ : Finset (R b)))
     (n := Fintype.card (B b)) (by simpa using balance)
   have rows := (Fintype.card_coe U).trans nU
-  exact project_two_exempt G front ((Function.Embedding.subtype _).trans back)
+  obtain ⟨W,fw,H,dh,M,large,bound,marks,low,ordinary,lift⟩ :=
+    project_two_exempt_budget G front ((Function.Embedding.subtype _).trans back)
     (fun l r => apart l r.val) (fun r : U => N r.val)
     (fun _ _ h => (mem_filter.mp h).2) (fun r => enough r.val) (by omega)
-    (Sum.inr ()) (Sum.inl hasB.some) (by simp) (by omega) no4
+    (Sum.inr ()) (Sum.inl hasB.some) (by simp) no4
+  exact ⟨W,fw,H,dh,M,large,by omega,marks,low,ordinary,lift⟩
+
+/-- Every square-free graph of minimum degree three on at most 64 vertices whose
+deletion of one vertex is bipartite projects to an order-21 graph with two marked
+degree defects. -/
+theorem apex_projection_64 {V : Type u} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (z : V) (minimum : ∀ v, 3 ≤ G.degree v) (size : Fintype.card V ≤ 64)
+    (bip : (G.induce {x | x ≠ z}).IsBipartite) (no4 : ¬cycleGraph 4 ⊑ G) :
+    ∃ (W : Type u) (_ : Fintype W) (H : SimpleGraph W) (_ : DecidableRel H.Adj) (M : Finset W),
+      3 ≤ Fintype.card W ∧ Fintype.card W ≤ 21 ∧ M.card ≤ 2 ∧
+      (∀ w, 2 ≤ H.degree w) ∧ (∀ w ∉ M, 3 ≤ H.degree w) ∧
+      ∀ m, 3 ≤ m → cycleGraph m ⊑ H → cycleGraph (2*m) ⊑ G := by
+  obtain ⟨W,fw,H,dh,M,large,bound,marks,low,ordinary,lift⟩ :=
+    apex_projection_budget G z minimum bip no4
+  exact ⟨W,fw,H,dh,M,large,by omega,marks,low,ordinary,lift⟩
 
 /-- A dyadic cycle in the auxiliary finite family gives one in the apex graph. -/
 theorem apex_dyadic_of_two_defects_21 {V : Type u} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
@@ -203,5 +232,25 @@ theorem apex_dyadic_of_two_defects_21 {V : Type u} [Fintype V] (G : SimpleGraph 
   obtain ⟨v,q,hq,len⟩ := (cycleGraph_isContained_iff
     ((by decide : 3 ≤ 2^2).trans (Nat.pow_le_pow_right (by decide) hk))).mp h
   exact ⟨k,v,q,hk,hq,len⟩
+
+/-- A two-defect census through L gives an apex theorem through twice
+the integer part of 3L/2, plus two. -/
+theorem apex_dyadic_of_two_defect_bound {V : Type u} [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (z : V) (minimum : ∀ v, 3 ≤ G.degree v) (L : ℕ)
+    (size : Fintype.card V ≤ 2 * (3 * L / 2) + 2)
+    (bip : (G.induce {x | x ≠ z}).IsBipartite)
+    (finiteCase : ∀ (W : Type u) [Fintype W] (H : SimpleGraph W) [DecidableRel H.Adj] (M : Finset W),
+      3 ≤ Fintype.card W → Fintype.card W ≤ L → M.card ≤ 2 →
+      (∀ w, 2 ≤ H.degree w) → (∀ w ∉ M, 3 ≤ H.degree w) →
+      ∃ k : ℕ, 2 ≤ k ∧ cycleGraph (2^k) ⊑ H) :
+    ∃ k : ℕ, 2 ≤ k ∧ cycleGraph (2^k) ⊑ G := by
+  by_cases four : cycleGraph 4 ⊑ G
+  · exact ⟨2,le_rfl,four⟩
+  obtain ⟨W,fw,H,dh,M,large,bound,marks,low,ordinary,lift⟩ :=
+    apex_projection_budget G z minimum bip four
+  obtain ⟨k,hk,h⟩ := finiteCase W H M large (by omega) marks low ordinary
+  refine ⟨k+1,by omega,?_⟩
+  rw [pow_succ, Nat.mul_comm]
+  exact lift _ ((by decide : 3 ≤ 2^2).trans (Nat.pow_le_pow_right (by decide) hk)) h
 
 end Erdos64ApexProjection

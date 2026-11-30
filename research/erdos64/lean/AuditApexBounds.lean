@@ -1,0 +1,20 @@
+import Erdos64ApexShoreBudget
+import Erdos64MarkedSeparators
+import Erdos64ApexProjection
+#print axioms Erdos64TwoCore.two_core_edge_bound
+#print axioms Erdos64ApexProjection.project_two_exempt_budget
+#print axioms Erdos64ApexProjection.apex_projection_budget
+#print axioms Erdos64ApexProjection.apex_dyadic_of_two_defect_bound
+#print axioms Erdos64ApexProjection.apex_projection_64
+#print axioms Erdos64ApexShoreBudget.of_independent_half
+#print axioms Erdos64ApexShoreBudget.of_even_apex
+#print axioms Erdos64ApexShoreBudget.of_few_cubic_neighbors
+#print axioms Erdos64ApexShoreBudget.of_seven_cubic_neighbors
+#print axioms Erdos64ApexShoreBudget.of_apex_degree_le_seven
+#print axioms Erdos64ApexShoreBudget.of_one_weak_row
+#print axioms Erdos64ApexShoreBudget.of_suppliers
+#print axioms Erdos64MarkedSeparators.minimal_of_smaller
+#print axioms Erdos64MarkedSeparators.separator_budget
+#print axioms Erdos64MarkedSeparators.pair_separates_marks
+#print axioms Erdos64MarkedSeparators.joined_marks_cross
+#print axioms Erdos64MarkedSeparators.joined_marks_connected

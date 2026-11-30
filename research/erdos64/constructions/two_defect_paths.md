@@ -1,14 +1,14 @@
 # Two exceptional vertices on a longest path
 
-Every finite simple graph on at least three and at most **28** vertices, with minimum degree two and at most two vertices of degree two, contains a cycle of length 4, 8 or 16. A separate exhaustive run through order 27 permits adjacent marks and extra degree at a marked vertex and uses no vertex- or edge-minimality tests. These finite calculations were performed in C++.
+Every finite simple graph on at least three and at most **30** vertices, with minimum degree two and at most two vertices of degree two, contains a cycle of length 4, 8 or 16. A separate exhaustive run through order 27 permits adjacent marks and extra degree at a marked vertex and uses no vertex- or edge-minimality tests. These finite calculations were performed in C++.
 
-For a finite simple graph of minimum degree three that becomes bipartite after deleting one vertex, this gives a cycle of length **4, 8, 16 or 32 through order 86**. The structural implication is verified in Lean. The finite hypothesis at order 28 is supplied by the native census. [Quantitative projection](../lean/Erdos64ApexProjection.lean) · [Census program](verify_two_defect_paths.cpp)
+For a finite simple graph of minimum degree three that becomes bipartite after deleting one vertex, this gives a cycle of length **4, 8, 16 or 32 through order 92**. The structural implication is verified in Lean. The finite hypothesis at order 30 is supplied by the native census. [Quantitative projection](../lean/Erdos64ApexProjection.lean) · [Census program](verify_two_defect_paths.cpp)
 
 ## Exhausting the graphs
 
 Fix an ambient order bound and the order of a longest path. If a degree-two vertex is an endpoint of a longest path, label such a path starting at that vertex and consider each position of the second mark, including outside the path if there is room. If no mark is such an endpoint, choose any longest path and demand degree three at every exhibited endpoint of a path on these labels. The residual search may assign two degree-two allowances as it encounters deficient vertices, including vertices outside the path. In unrestricted mode an ordinary vertex may also occupy either allowance, which covers graphs with fewer than two actual defects.
 
-Each exhibited endpoint has all its neighbors within the path labels. Rotations and reversal exhibit more endpoints. A deficient endpoint needs one or two more neighbors. The program tries all sets of the required size. For a single new edge a preexisting simple path of length 3, 7 or 15 rules out its addition. If two edges share the newly completed endpoint, a path of length 2, 6 or 14 between their other ends, avoiding the common endpoint, also rules out that pair. Replacing a path with another path on the same labels can put the two marked vertices at a relative position already exhausted for the same path and ambient order. The unrestricted run uses this rule. The order-28 run disables it.
+Each exhibited endpoint has all its neighbors within the path labels. Rotations and reversal exhibit more endpoints. A deficient endpoint needs one or two more neighbors. The program tries all sets of the required size. For a single new edge a preexisting simple path of length 3, 7 or 15 rules out its addition. If two edges share the newly completed endpoint, a path of length 2, 6 or 14 between their other ends, avoiding the common endpoint, also rules out that pair. Replacing a path with another path on the same labels can put the two marked vertices at a relative position already exhausted for the same path and ambient order. The unrestricted and order-30 runs use this rule. The order-28 run disables it.
 
 When the exhibited endpoints have enough neighbors, the search completes any deficient vertex by choosing old and new neighbors. New labels are interchangeable before their first use. A path longer than the designated longest path closes the branch. Bounds on rotations, path detection and memoization affect the amount of pruning. A surviving completed graph would stop the program and print its edges. [Shared path and cycle routines](verify_marked_paths.cpp)
 
@@ -18,8 +18,9 @@ For the critical search, minimize a hypothetical counterexample first by order a
 |---:|---|---:|---:|---:|
 | 27 | Unrestricted | 30,372,678 | 120,698 | 231,705 |
 | 28 | Critical, position reuse disabled | 40,637,801 | 214,870 | 408,341 |
+| 30 | Critical, position reuse enabled | 92,262,306 | 310,645 | 714,438 |
 
-[Order-27 transcript](two_defect_paths_unrestricted_27.log) · [Order-28 transcript](two_defect_paths_28_no_rebase.log)
+[Order-27 transcript](two_defect_paths_unrestricted_27.log) · [Order-28 transcript](two_defect_paths_28_no_rebase.log) · [Order-30 transcript](two_defect_paths_30.log)
 
 ## Transfer to larger graphs
 
@@ -45,6 +46,7 @@ With a C++17 compiler, run the following commands from the directory containing 
 clang++ -std=c++17 -O3 -DNDEBUG verify_two_defect_paths.cpp -o /tmp/verify-two-defect-paths
 /tmp/verify-two-defect-paths 27 --unrestricted
 /tmp/verify-two-defect-paths 28 --no-rebase
+/tmp/verify-two-defect-paths 30
 ```
 
 An optional second positional argument selects a single longest-path order. Each transcript contains one row for each such order. The order-28 run recorded its three search counters before the common output format was introduced. Its position-reuse counter is identically zero.

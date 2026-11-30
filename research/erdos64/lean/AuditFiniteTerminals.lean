@@ -1,0 +1,4 @@
+import Erdos64FiniteTerminalPaths
+#print axioms Erdos64MarkedSaturation.marked_neighborhood
+#print axioms Erdos64FiniteTerminalPaths.even_terminal_path
+#print axioms Erdos64FiniteTerminalPaths.nonedges_at_mark

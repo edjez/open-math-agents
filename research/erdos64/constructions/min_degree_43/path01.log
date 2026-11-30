@@ -1,0 +1,9 @@
+started_utc 2026-11-30T07:00:56.381606+00:00
+binary_sha256 b0894bb0b8118fd8f8fb8de4bb3abc6fceeffe7b053886693acb477d265ba57c
+command ERDOS64_TEST_REBASE_FUEL=0 /private/tmp/erdos64-pure-cap43/verify-min-degree --also-32 --ambient 43 1
+path 1, ambient 43: ruled out, pairs 0, calls 1, expanded 1, memo 0, rebases 0, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0
+completed_utc 2026-11-30T07:00:56.702113+00:00
+real 0.32
+user 0.0
+sys 0.0
+native_exit_status 0

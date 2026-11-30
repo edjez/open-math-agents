@@ -1,0 +1,24 @@
+{
+  "path_order": 1,
+  "ambient_cap": 43,
+  "native_exit_status": 0,
+  "binary_sha256": "b0894bb0b8118fd8f8fb8de4bb3abc6fceeffe7b053886693acb477d265ba57c",
+  "attempt_log": "attempt-1796022056381511000-73341.log",
+  "log_sha256": "eb6494a406ea9fe06de6cdfb5986769d8b748e83b7e15723dc636c294570351a",
+  "completed_row": "path 1, ambient 43: ruled out, pairs 0, calls 1, expanded 1, memo 0, rebases 0, stored 0, residual roots 0, residual states 0, longer-path prunes 0, excess prunes 0",
+  "wall_seconds": 0.32,
+  "user_seconds": 0.0,
+  "system_seconds": 0.0,
+  "counts": {
+    "pairs": 0,
+    "calls": 1,
+    "expanded": 1,
+    "memo": 0,
+    "rebases": 0,
+    "stored": 0,
+    "residual roots": 0,
+    "residual states": 0,
+    "longer-path prunes": 0,
+    "excess prunes": 0
+  }
+}

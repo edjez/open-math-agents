@@ -1,0 +1,10 @@
+Partial assignment counts after the four hexagons and three octagons: [617, 4133, 2326, 447, 80, 6, 4]
+Four exact placements, each of order 18: one triangle branch and its three midpoints.
+(0, 1) to (0, 2): [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]; exterior [11, 12, 13, 14] or ≥27.
+  Admissible visit multisets for one to four exterior vertices: [0, 0, 0, 0].
+(1, 2) to (1, 3): [3, 5, 10, 11, 12, 13, 14, 15]; exterior [7, 8, 9, 10, 12, 14, 15, 16, 23, 24, 25, 26, 28] or ≥30.
+  Admissible visit multisets for one to four exterior vertices: [0, 0, 0, 2].
+(0, 1) to (1, 2): [4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]; exterior [9, 10, 13, 14, 25, 26] or ≥29.
+  Admissible visit multisets for one to four exterior vertices: [0, 0, 0, 0].
+(0, 1) to (2, 3): [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]; exterior [11, 12, 13, 14] or ≥27.
+  Admissible visit multisets for one to four exterior vertices: [0, 0, 0, 0].

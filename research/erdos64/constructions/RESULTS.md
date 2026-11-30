@@ -18,6 +18,20 @@ lifts to every length from 65 through 217, including 128.
 
 A human-checkable variant uses any connected cubic graph of girth g ≥ 4 with a cycle D longer than g. Point each vertex of D along D consistently, and every other vertex toward D along a shortest path. Use the pointed edges as the special ports of H15. Every g-cycle has at least one pointer leaving it, because D is the only directed cycle. The resulting construction has crossing cycle lengths at least 4g+2. Thus girth 16 suffices in place of García's girth 17 for an upper bound on f(6). Poláček's publicly available 702-vertex graph supplies a small base for this argument. [702-vertex base](https://houseofgraphs.org/data/cages/k3_g16_n702.g6)
 
+## A smaller construction on the 702-vertex base
+
+Replacing 468 vertices of Poláček's cubic graph by H15 and the other 234 by H7 gives **8,658 vertices**. This improves the 9,068-vertex upper bound on García's $f(6)$ above. Its minimum crossing-cycle length is 65. One base cycle, in order, is
+
+```text
+700 3 697 689 667 644 536 468 225 61 213 375 577 658 676 695
+```
+
+The corresponding lifted lengths comprise every integer from 65 to 184. The cells have no internal dyadic cycle, so the smallest dyadic cycle length is exactly 128. The calculation of weighted girth uses the complete base graph and tests every base edge. Port orientations and cell sizes were discovered by local search, and the separate verifier checks the final witness without using the search history. [Base data](polacek702.g6) · [Port assignment](polacek702.ports) · [Poláček's graph](https://houseofgraphs.org/data/cages/k3_g16_n702.g6)
+
+```sh
+python3 verify.py polacek702
+```
+
 ## Three-port networks built from triangles
 
 Start with one vertex carrying three free half-edges. To combine three previously built networks, arrange them at the vertices of a triangle, use two free half-edges of each for the joins, and retain the third for the exterior. A cubic Klee graph is obtained from K4 by repeatedly replacing a vertex by a triangle.

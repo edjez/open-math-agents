@@ -1,0 +1,7 @@
+16 labelled square assignments give the 12 claimed boundary transit sets.
+Join endpoint distances 1, 1: 0 surviving assignments.
+Join endpoint distances 1, 2: 4 surviving assignments.
+Join endpoint distances 2, 1: 4 surviving assignments.
+Join endpoint distances 2, 2: 0 surviving assignments.
+3-cycles in the quotient: 5 surviving transit multisets.
+4-cycles in the quotient: 9 surviving transit multisets.

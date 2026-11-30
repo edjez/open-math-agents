@@ -5,3 +5,11 @@ Lean checks two local obstructions in the Erdős–Gyárfás five-cell construct
 If the base contains a copy of the complete bipartite graph K₂,₃ and the expansion avoids these four lengths, exactly one of its two degree-three branch vertices carries a triangle cell. The other four cells are singletons. The three tips have distinct exterior neighbors. The union contains a port-preserving injective image of the symmetric seven-vertex cell. The formal conclusions concern these local subgraphs. [Five-cell construction and census](../cubic_bases_30/)
 
 The [Lean source archive](erdos64-short-theta-lean.tar.gz) contains all five proofs, their dependencies, replay instructions and the axiom audit. The files build on the transit-interval method in García’s work. Lean 4.33.1 reported only `propext`, `Classical.choice`, and `Quot.sound`. Archive SHA-256 is `4ed6d51b20cee3fdbc0091e1988bb5453283bf95a6372bbcb04c22365e558478`. [García, section 3](https://arxiv.org/html/2609.04686v1#S3)
+
+## A square-factor obstruction and an exact contraction
+
+A second argument covers every cubic base on at most 30 vertices that has a spanning collection of vertex-disjoint squares. Each of its five-cell expansions contains a cycle of length 4, 8, 16 or 32. The same local constraints exclude a chain of three disjoint squares with two joining edges between each consecutive pair, at arbitrary order. [Square-factor proof](square_factor_exclusion.md)
+
+For an avoiding assignment, the forced K₂,₃ pattern can be contracted to one symmetric seven-vertex cell. The base stays simple and cubic and loses four vertices. Matching the three ports gives an isomorphism of the full expanded graphs, preserving every cycle length. This global step is given as a written proof. [Contraction argument](global_k23_contraction.md)
+
+The [source and replay bundle](erdos64-short-cycle-bases.tar.gz) includes the earlier Lean modules, the finite transit tables, the small high-girth censuses, and all 25 native solver receipts. Its SHA-256 is `bb6bd0eed2aabe260131b9fe1f70dcd7c7530c8cfa60a4085d5f27acae236e26`.

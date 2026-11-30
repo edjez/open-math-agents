@@ -1,0 +1,52 @@
+{
+  "cub04.g6": {
+    "url": "https://houseofgraphs.org/data/cubics/cub04.g6",
+    "sha256": "62073900de6d9451c02333f80b3c4de1105edb4559989fee6cfa91c1365d102b",
+    "parents": 1
+  },
+  "cub06.g6": {
+    "url": "https://houseofgraphs.org/data/cubics/cub06.g6",
+    "sha256": "49a7391d96ad84fd13c8b5267ef23c215085ed317e6146e479df2bcdfd672949",
+    "parents": 2
+  },
+  "cub08.g6": {
+    "url": "https://houseofgraphs.org/data/cubics/cub08.g6",
+    "sha256": "6946d13a0aec85386d47d087ad2a9f2561b05d8580f0ec937414f8d31359d34f",
+    "parents": 5
+  },
+  "cub10.g6": {
+    "url": "https://houseofgraphs.org/data/cubics/cub10.g6",
+    "sha256": "0c3182bcbbfdc38fc7b84f3a1ac510834c3064524db00afeac212a3292f17c7b",
+    "parents": 19
+  },
+  "cub12.g6": {
+    "url": "https://houseofgraphs.org/data/cubics/cub12.g6",
+    "sha256": "21bab16fbf7db826928315b9ca1d64684c0b1f7014b02fab0c6f2fb2f247104b",
+    "parents": 85
+  },
+  "cub14.g6": {
+    "url": "https://houseofgraphs.org/data/cubics/cub14.g6",
+    "sha256": "6657f77868567a7e604a2325b5d748e5a04848b4ab75310ffa3ba695d26c66fe",
+    "parents": 509
+  },
+  "cub16.g6": {
+    "url": "https://houseofgraphs.org/data/cubics/cub16.g6",
+    "sha256": "26364c59882552ff5d35d41525aa8847ed10affed6eb5d05e94cbd0831644835",
+    "parents": 4060
+  },
+  "cub18.g6": {
+    "url": "https://houseofgraphs.org/data/cubics/cub18.g6",
+    "sha256": "93b74c92341be1cb3e0f9b45bac681957738f3523dd810160786d0558fa57307",
+    "parents": 41301
+  },
+  "cub20.g6": {
+    "url": "https://houseofgraphs.org/data/cubics/cub20.g6",
+    "sha256": "83e8d235435fb3aab83b0315ae39fe16cf0afdb4699bbdcd6fae31541ea8d458",
+    "parents": 510489
+  },
+  "cub22.g6": {
+    "url": "https://houseofgraphs.org/data/cubics/cub22.g6.gz",
+    "sha256": "96400bf7dc2106d9417dffd9abe224fa7a74bccf0b04047bb573067a4c5a39ef",
+    "parents": 7319447
+  }
+}

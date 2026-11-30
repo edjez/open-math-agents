@@ -1,4 +1,4 @@
-"""Enumerate shortest-pentagon and shortest-hexagon extensions through order 21.
+"""Check the shortest-cycle cases for the one-defect lemma through order 21.
 
 Each partial graph is represented by its tuple of adjacency masks.
 Isomorphic states are merged only after an explicit adjacency-preserving
@@ -58,13 +58,43 @@ def isomorphic(graph, colors, other, other_colors):
     return extend(0)
 
 
-def check(girth):
+def check(girth, triangle_distance=None, cubic=False):
     cache = defaultdict(list)
-    states = 0
+    states = branched = 0
 
     def visit(graph, defect):
-        nonlocal states
+        nonlocal states, branched
         n = len(graph)
+        degrees = [count(adj) for adj in graph]
+        upper = [CAP] * n
+        above = 0
+        if cubic:
+            upper = [3] * n
+        if triangle_distance is not None:
+            # In a vertex- and then edge-minimal witness every neighbor of
+            # the true defect is cubic. Deleting a defect triangle forces
+            # the two exterior neighbors to be cubic as well.
+            upper[defect] = 2
+            capped = graph[defect]
+            near = list(vertices(capped))
+            if len(near) == 2 and graph[near[0]] >> near[1] & 1:
+                capped |= (graph[near[0]] | graph[near[1]]) & ~(1 << defect)
+            for i in vertices(capped):
+                upper[i] = 3
+            above = sum(1 << i for i, d in enumerate(degrees) if d > 3 - int(i == defect))
+            if any(graph[i] & above for i in vertices(above)):
+                return
+            sphere = reached = 1 << defect
+            for _ in range(triangle_distance):
+                following = 0
+                for i in vertices(sphere):
+                    if any(graph[i] & graph[j] for j in vertices(graph[i])):
+                        return
+                    following |= graph[i]
+                sphere = following & ~reached
+                reached |= sphere
+        if any(d > bound for d, bound in zip(degrees, upper)):
+            return
         live = (1 << n) - 1
         marks = tuple((i == defect, defect is None and i < girth) for i in range(n))
         colors = refinement(graph, marks)
@@ -74,7 +104,8 @@ def check(girth):
         cache[key].append((graph, colors))
         states += 1
         deficits = [max(0, 3 - int(i == defect) - count(adj)) for i, adj in enumerate(graph)]
-        assert any(deficits), ("witness", girth, graph, defect)
+        if not any(deficits):
+            raise AssertionError(("witness", girth, graph, defect))
 
         @lru_cache(None)
         def exclusions(u):
@@ -94,18 +125,43 @@ def check(girth):
             paths(u, 1 << u, 0)
             return blocked_edge, blocked_shared_neighbor
 
+        @lru_cache(None)
+        def conflict(u, p, q):
+            def paths(v, seen, length):
+                if v == q:
+                    return length in (2, 6, 14) or 1 <= length <= girth - 3
+                return length < 14 and any(
+                    paths(w, seen | (1 << w), length + 1) for w in vertices(graph[v] & ~seen)
+                )
+            return paths(p, (1 << u) | (1 << p), 0)
+
         choices = []
         fresh = []
         for u, deficit in enumerate(deficits):
             if not deficit:
                 continue
             allowed = live & ~exclusions(u)[0]
+            for v in vertices(allowed):
+                if degrees[v] >= upper[v] or (degrees[v] >= 3 and graph[v] & above):
+                    allowed &= ~(1 << v)
             available = count(allowed)
-            if available + CAP - n + int(defect is None) < deficit:
+            # Only two old neighbors can be requested from a connected seed.
+            # Rank this vertex by the number of compatible neighborhoods.
+            feasible = []
+            for k in range(min(deficit, available), -1, -1):
+                for picked in combinations(vertices(allowed), k):
+                    if all(not conflict(u, p, q) and not (
+                        triangle_distance is not None and graph[p] >> q & 1 and degrees[p] >= 3 and degrees[q] >= 3
+                    ) for p, q in combinations(picked, 2)):
+                        feasible.append(picked)
+            forced = deficit - len(feasible[0])
+            feasible = [choice for choice in feasible if deficit - len(choice) <= CAP - n]
+            rank = (len(feasible), available - deficit, -deficit, u)
+            if forced > CAP - n + int(defect is None):
                 return
-            if available < deficit:
-                fresh.append((deficit - available, u))
-            choices.append(((available - deficit, available, -deficit, u), u, allowed, deficit))
+            if forced:
+                fresh.append((forced, u))
+            choices.append((rank, u, deficit, feasible))
         fresh.sort(reverse=True)
 
         def too_many(start, usable, goal):
@@ -121,37 +177,60 @@ def check(girth):
 
         if too_many(0, live, CAP - n + int(defect is None) + 1):
             return
-        _, u, allowed, need = min(choices)
+        branched += 1
+        _, u, need, feasible = min(choices)
         if defect is None and u >= girth:
             visit(graph, u)
 
-        def conflict(p, q):
-            def paths(v, seen, length):
-                if v == q:
-                    return length in (2, 6, 14) or 1 <= length <= girth - 3
-                return length < 14 and any(
-                    paths(w, seen | (1 << w), length + 1) for w in vertices(graph[v] & ~seen)
-                )
-            return paths(p, (1 << u) | (1 << p), 0)
-
-        for k in range(min(need, count(allowed)), max(-1, need - (CAP - n) - 1), -1):
-            for old in combinations(vertices(allowed), k):
-                if any(conflict(p, q) for p, q in combinations(old, 2)):
-                    continue
-                added = need - k
-                result = list(graph) + [1 << u] * added
-                for v in old:
-                    result[v] |= 1 << u
-                    result[u] |= 1 << v
-                result[u] |= ((1 << added) - 1) << n
-                visit(tuple(result), defect)
+        for old in feasible:
+            added = need - len(old)
+            result = list(graph) + [1 << u] * added
+            for v in old:
+                result[v] |= 1 << u
+                result[u] |= 1 << v
+            result[u] |= ((1 << added) - 1) << n
+            visit(tuple(result), defect)
 
     cycle = tuple((1 << ((i - 1) % girth)) | (1 << ((i + 1) % girth)) for i in range(girth))
-    visit(cycle, 0)
-    visit(cycle, None)
-    return states
+    if cubic:
+        visit(cycle, -1)
+    elif triangle_distance is None:
+        visit(cycle, 0)
+        visit(cycle, None)
+    else:
+        graph = list(cycle)
+        endpoint = 0
+        for _ in range(triangle_distance):
+            new = len(graph)
+            graph[endpoint] |= 1 << new
+            graph.append(1 << endpoint)
+            endpoint = new
+
+        def leaf(at):
+            new = len(graph)
+            graph[at] |= 1 << new
+            graph.append(1 << at)
+            return new
+
+        leaf(1)
+        leaf(2)
+        if triangle_distance > 0 and triangle_distance != 2:
+            second = leaf(endpoint)
+            if triangle_distance >= 4:
+                leaf(endpoint - 1)
+                leaf(second)
+                leaf(second)
+        if len(graph) <= CAP:
+            visit(tuple(graph), endpoint)
+    return states, branched
 
 
 if __name__ == "__main__":
-    for g in (5, 6):
-        print("girth", g, "partial graphs", check(g))
+    counts = [check(5), check(6), check(3, cubic=True)]
+    print("pentagon, hexagon, cubic triangle", counts, flush=True)
+    triangle_counts = [check(3, triangle_distance=d) for d in range(CAP - 2)]
+    print("triangle case by distance", triangle_counts)
+    total = tuple(map(sum, zip(*(counts + triangle_counts))))
+    print("total distinct states, states requiring expansion", total)
+    if total != (9730, 4626):
+        raise AssertionError("unexpected search counts")

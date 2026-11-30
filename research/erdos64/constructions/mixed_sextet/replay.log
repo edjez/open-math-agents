@@ -1,0 +1,4 @@
+15-cycles 1984 per omitted port 16 relation support 536 residue 2
+minimum H15 466 minimum expanded order 8068
+gadgets {7: 66, 15: 554} vertices 8772 minimum crossing cycle 65 smallest dyadic cycle 128
+example base cycle lifting to 128, with interval ([617, 610, 589, 557, 460, 386, 390, 176, 177, 396, 395, 469, 567, 591, 613], 65, 217)

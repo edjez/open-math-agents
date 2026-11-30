@@ -1,0 +1,5 @@
+9 retained roots, 4 rooted isomorphism classes
+cycles {8: 90, 10: 72, 12: 300, 14: 1080, 16: 1620, 18: 3840, 20: 7524, 22: 8280, 24: 9450, 26: 7560, 28: 1440, 30: 144}
+all-long histograms [((19, 11, 0, 0), 3008), ((20, 9, 1, 0), 3008)]
+parity orbit sizes [180, 720, 720, 360, 720, 360, 360, 360, 90, 36, 180]
+opposite-pair detours 360

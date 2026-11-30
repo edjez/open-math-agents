@@ -1,0 +1,5 @@
+round00 variables 81893 clauses 715099 cycles 162 writing 0.6997
+round00 exit 20 seconds 14.452 trace bytes 16271740
+binary LRAT checked; input clauses 715099, RUP steps 541941, empty clause verified
+cnf 0b49aac060de527e1572abfb3efd4698421f885c411d4f4dd51fafb8d4a4fd18 round00.cnf
+lrat 222478db980c998b1997051c41fc363de8201632e45cac67027aec5cc0d3d669 round00.lrat

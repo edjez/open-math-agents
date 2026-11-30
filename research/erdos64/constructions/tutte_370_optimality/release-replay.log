@@ -1,0 +1,16 @@
+9 retained roots, 4 rooted isomorphism classes
+upper binary LRAT checked; input clauses 715099, RUP steps 541941, empty clause verified
+lower binary LRAT checked; input clauses 1516999, RUP steps 141712, empty clause verified
+orbit00 binary LRAT checked; input clauses 224462, RUP steps 351667, empty clause verified
+orbit01 binary LRAT checked; input clauses 224462, RUP steps 237292, empty clause verified
+orbit02 binary LRAT checked; input clauses 230280, RUP steps 588077, empty clause verified
+orbit03 binary LRAT checked; input clauses 224462, RUP steps 371485, empty clause verified
+orbit04 binary LRAT checked; input clauses 224462, RUP steps 344270, empty clause verified
+orbit05 binary LRAT checked; input clauses 236102, RUP steps 893031, empty clause verified
+orbit06 binary LRAT checked; input clauses 224462, RUP steps 224422, empty clause verified
+orbit07 binary LRAT checked; input clauses 230280, RUP steps 664600, empty clause verified
+orbit08 binary LRAT checked; input clauses 236102, RUP steps 1021987, empty clause verified
+orbit09 binary LRAT checked; input clauses 247128, RUP steps 2135004, empty clause verified
+orbit10 binary LRAT checked; input clauses 224462, RUP steps 411204, empty clause verified
+41400 base cycles, shortest crossing 33, 370 vertices, 555 edges
+64-cycle: 7 12 10 8 1 3 4 2 14 192 197 193 186 190 185 120 124 119 318 324 320 332 37 42 38 45 49 44 297 299 300 298 69 71 70 68 266 272 268 273 29 35 31 36 281 287 283 288 96 102 98 103 229 235 231 243 162 168 164 169 200 206 202 214

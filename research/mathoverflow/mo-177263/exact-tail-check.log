@@ -1,0 +1,2 @@
+'OMA.ParticleReturnExact.tail_eq_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ParticleReturnExact.tail_scale' depends on axioms: [propext, Classical.choice, Quot.sound]

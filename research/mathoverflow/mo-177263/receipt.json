@@ -1,0 +1,24 @@
+{
+  "lean": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "platform": "arm64-apple-darwin24.6.0",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "statement_tree": "7faadab24b9dd2da97b3ddbe15b341b9d991348e",
+  "statement_git_blob": "98648c2c84f3a6b7fe2dee97ed9ee9a5145e4ad0",
+  "lean_exit_code": 0,
+  "theorems": [
+    "OMA.ParticleReturnExact.tail_scale",
+    "OMA.ParticleReturnExact.tail_eq_power"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sha256": {
+    "ExactTail.lean": "dae0be050405f2137454bdd047fa840c8423a6be68c7ce5a116e4c0eec61fb43",
+    "OMAStatements/S_mo_177263.lean": "8a34f328b419f2a873b05e694e39c870bba47c4c951bb1cbafe381cb056103ff",
+    "exact-tail-check.log": "02daac99bfda37aff9684e10e4a8bb5e0e5f4c8f48b745b40a22f5ba29ff53cf"
+  }
+}

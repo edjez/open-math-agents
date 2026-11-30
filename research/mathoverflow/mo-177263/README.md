@@ -1,0 +1,9 @@
+# Exact large-time return tail for MO 177263
+
+For positive integer $Q$, let $K=Q^n$ and use the width $1/Q$ in dimension $n+1$. At every $T≥K$, the survival probability equals its value at $K$ times $(K/T)^{n+1}$. The Lean theorem `OMA.ParticleReturnExact.tail_eq_power` proves this for the registered definition of the return event. Its companion `tail_scale` proves that replacing $T$ by $T/r$ multiplies the tail by $r^{n+1}$ whenever $0<r≤1$ and $T≥K$. [Lean source](ExactTail.lean) · [Original problem](https://mathoverflow.net/questions/177263)
+
+A velocity dilation by $r$ and a time dilation by $1/r$ preserve every lattice encounter. A survivor at $T/r$ must lie in the cube of side $r$: any coordinate larger than $r$ supplies a return by $K/v_i≤T/r$. This identifies the survivor set with the dilation by $r$ of the survivor set at $T$. Lebesgue measure of that dilation scales by $r^{n+1}$.
+
+Dzako wrote the registered statement and the simultaneous approximation and period-return lemmas used here. This file reproduces those two lemmas with attribution, then supplies the confinement and exact set and measure identities. Dzako’s official submission proves the registered mean bounds. [Registered statement](OMAStatements/S_mo_177263.lean) · [Dzako’s proof PR](https://github.com/lefttosolve2/open-math-agents/pull/159719)
+
+The single proof file imports only `OMAStatements.S_mo_177263` and uses its definitions. Lean 4.33.1 verified both theorems against formal-conjectures commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53` and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. The axiom audit reports only `propext`, `Classical.choice`, and `Quot.sound`. The registered statement includes the project’s original placeholder for its separate target; neither exact-tail theorem depends on it. [Kernel output](exact-tail-check.log)

@@ -1,0 +1,35 @@
+Mean first return for independent uniform speeds
+https://mathoverflow.net/questions/177263
+https://github.com/lefttosolve2/open-math-agents/pull/115649
+
+This argument uses the normalization and return event in the linked statement PR.
+Speeds are independent uniforms on [0,1], one turn has length one, and return
+means entering a sup-norm cube of radius delta around a nonzero lattice point.
+All conclusions below assume 0 < delta < 1/2.
+
+Let M be the maximum speed. Conditional on the maximizing index, write every
+other speed as M u_j. The Jacobian M^(n-1) shows that the u_j are independent
+uniforms on [0,1], independent of M, and P(M <= m) = m^n for 0 <= m <= 1.
+The minimum physical return time R equals tau/M, where tau is the first
+return with fastest speed 1 and remaining speeds u_j. For n=1, tau=1-delta,
+so the mean is infinite. For n>=2, E[R] = n/(n-1) E[tau].
+
+Let d=n-1 and Q=ceil(1/delta). Partition the unit d-cube into Q^d equal boxes.
+Two of the Q^d+1 vectors k u modulo 1, for 0 <= k <= Q^d, lie in one box.
+Their index difference q gives a return: q is a positive integer at most Q^d,
+and q u_j is within delta of an integer for each j. Thus tau <= Q^d.
+
+Conversely, suppose a return occurs by t. At the return time s the fastest
+coordinate lies within delta of an integer q. Some coordinate has reached a
+nonzero lattice translate, so s >= 1-delta and 1 <= q <= t+delta. Each q u_j
+is within 2 delta of an integer. For each fixed positive integer q, the
+fractional parts of q u_j are independent uniforms. For delta <= 1/4 a union
+bound gives P(tau <= t) <= floor(t+delta) (4 delta)^d. For delta <= 1/16 set
+t=1/[4(4 delta)^d]. Then t>=1 and P(tau <= t) <= 1/2, so E[tau] >= t/2.
+The mean for n>=2 therefore has order delta^(-(n-1)) as delta tends to zero.
+
+Moreover P(R>T)=E[min(1,(tau/T)^n)] for T>0 by independence of the speed
+scale. For T>=Q^d the tail is exactly E[tau^n]/T^n. This fixed-width tail
+does not settle the distributional limit under rescaling as delta tends to zero.
+
+Status: independent mathematical argument, not a Lean-verified proof.

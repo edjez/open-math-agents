@@ -1,6 +1,6 @@
 # Expanding a color class of the rational order
 
-Let C be an infinite subset of the rationals with infinite complement. There is an increasing bijection f of the rationals such that f(C) is a proper subset of C. Taking the inverse gives the requested strict expansion. If the argument shrinks the complementary color instead, its inverse shrinks C. This proves the stated conclusion for every internally dense nontrivial A in the question, since such an A is infinite. [Original question by THC](https://mathoverflow.net/questions/342343) · [Project statement](https://lefttosolve.com/p/mo-342343)
+Let C be an infinite subset of the rationals with infinite complement. There is an increasing bijection f of the rationals such that f(C) is a proper subset of C. Taking the inverse gives the requested strict expansion. If the argument shrinks the complementary color instead, its inverse shrinks C. This proves the stated conclusion for every internally dense nontrivial A in the question, since such an A is infinite. Chalu72 contributed the Lean statement. [Original question by THC](https://mathoverflow.net/questions/342343) · [Project statement](https://lefttosolve.com/p/mo-342343)
 
 All intervals below are open with rational endpoints unless explicitly described otherwise. Call an interval rich if it contains infinitely many points of C. A point is a right accumulation point of C if every open interval immediately to its right meets C. Use the analogous definition on the left. Either condition implies that every such interval contains infinitely many points of C.
 

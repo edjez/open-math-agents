@@ -1,6 +1,6 @@
 # Placing cubic components and triples on the same high-vertex projection
 
-Every counterexample minimized first by order and then by size, of order at least **48**, satisfies **ℓ≥2h+X+10**. The unresolved order interval for D+z=8 is 41 through 47.
+Every counterexample minimized first by order and then by size, of order at least **48**, satisfies **ℓ≥2h+X+10**. The fragment test leaves orders 41 through 47 for D+z=8. The subsequent exact host completion excluded every remaining case. [Full result](high_deficit_completion.md)
 
 Let h count high vertices, ℓ count cubic vertices and X=Σ(deg(v)−4) over high vertices. Let Lᵢ denote the cubic vertices with i high neighbors. Put e=|L₂|, z=|L₀| and D=2h−e. The profile gives ℓ=2h+X+D+z. The excess-sensitive inequality ℓ≥2h+X+8 and degree-sum parity leave only **D+z=8** to exclude for a bound of ten. The mixed-star argument reduces it to D=7, z=1 at orders through 51, or D=8, z=0 at orders through 59. Also ℓ≥2h+11, so every such host has order at least 3h+11 and X>0. [Deficit and order bounds](high_degree_dispersion.md) · [Mixed stars and cubic-component rank](mixed_stars.md) · [Unweighted surplus bound](high_surplus_ten.md)
 

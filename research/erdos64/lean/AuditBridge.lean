@@ -1,0 +1,3 @@
+import Erdos64BridgeOrder
+#print axioms Erdos64BridgeOrder.bridge_order
+#print axioms Erdos64BridgeOrder.bridge_through_43

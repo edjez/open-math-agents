@@ -15,3 +15,5 @@ For a separation into two nonempty sides, applying the bound twice gives |G|+|S|
 | Two separating edges sharing an endpoint on one side | 69 |
 
 The constants use the native one-defect census through 37 and the two-defect census through 30. The transfer lemmas are kernel-checked. In particular, a connected graph of minimum degree three on at most **59** vertices avoiding the three lengths remains connected after deleting any two vertices. [One-defect census](marked_paths.md) · [Two-defect census](two_defect_paths.md)
+
+For an actual bridge the proof uses its two endpoint components after deleting the edge. Combining this result with the existing kernel-checked order-21 one-defect theorem gives the unconditional declaration `bridge_through_43`. Every finite simple graph of minimum degree three with a bridge and at most 43 vertices contains a cycle of length 4, 8 or 16. [Lean proof](../lean/Erdos64BridgeOrder.lean)

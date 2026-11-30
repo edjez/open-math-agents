@@ -29,3 +29,5 @@ $$
 where $M=\max_{[a,b]}(1+2w+|B'|)>0$ is independent of $k$. Taking the smaller of $b-a$ and $(\int_a^b w)/M$ also covers $k=0$, where $y=1$.
 
 Aryan-Poonacha contributed the registered statement. The contributor saphitv independently described the same quartic-cutoff and energy argument in community note 738443. [Community problem page](https://lefttosolve.com/p/mo-326000)
+
+Saphitv submitted the full theorem while our independent formalization was finishing. Their submission is the official PR. Our implementation, which also proves the bound for all polynomial indices, passed the stock Linux checker in 14.18 seconds. [Saphitv’s official submission](https://github.com/lefttosolve2/open-math-agents/pull/160738) · [Independent Lean proof](proofs/mo-326000.lean) · [Checker verdict](verdict.json)

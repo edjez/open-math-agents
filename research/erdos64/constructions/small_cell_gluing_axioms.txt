@@ -7,3 +7,5 @@
 'Erdos64BridgelessWeights.exists_nonnegative_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos64WeightedGluing.exists_dyadic_of_small_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos64WeightedGluing.exists_dyadic_of_port_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64CellTemplates.port_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64ConcreteExpansion.Expansion.contains_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1 @@
+target=64674419 coefficient_zero=true zero_count=1040799 last_zero=64674419 max_abs=83008649 all_coefficients_fit_int64=1

@@ -1,0 +1,1 @@
+modulus=2^64 cutoff=64674419 limit=1000000000 zeros_at_or_below_cutoff=1040799 zero_residues_above_cutoff=0 last_zero_residue=64674419

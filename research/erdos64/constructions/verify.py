@@ -65,9 +65,9 @@ def verify_cell(n):
     return sorted(lengths)
 
 
-def check(stem):
+def check(stem, ports_path=None):
     adj = read_graph6(HERE / (stem+'.g6'))
-    types = list(map(int,(HERE / (stem+'.ports')).read_text().split()))
+    types = list(map(int,(HERE / (ports_path or stem+'.ports')).read_text().split()))
     assert len(types) == len(adj) and all(t in range(6) for t in types)
     orders = [15 if t < 3 else 7 for t in types]
     arms = [{w:(1 if j == t%3 else 3 if t<3 else 2)
@@ -108,4 +108,4 @@ def check(stem):
 
 if __name__ == '__main__':
     for n in (7,15): print('internal',n,verify_cell(n))
-    check(sys.argv[1] if len(sys.argv)>1 else 'sextet620')
+    check(sys.argv[1] if len(sys.argv)>1 else 'sextet620', sys.argv[2] if len(sys.argv)>2 else None)

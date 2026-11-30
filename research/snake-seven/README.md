@@ -6,6 +6,8 @@ A path crossing a coordinate once splits into two induced paths on the opposite 
 
 [OneAxis.lean](OneAxis.lean) formalizes the projection and its support-intersection property. [Reduction.lean](Reduction.lean) proves the upper bound from two explicit hypotheses, the six-cube pair bound and the case in which every coordinate is crossed at least twice. [SnakeWitness50.lean](SnakeWitness50.lean) checks the sharp example. The full computational upper bound has a native audit. The Lean files here prove the structural reduction and the lower bound.
 
+The [independent SAT proof](sat/README.md) covers all 381 endpoint configurations up to symmetry. A separate checker replayed every resolution proof to a contradiction. The public companion contains the full manifest and a sample proof.
+
 The Lean sources target the Left to Solve project’s pinned Lean 4.33.1 environment and its merged module `OMAReductions.R_SnakeInBox_snake_small_dimensions_R1`. From this directory, with the project and mathlib on the Lean search path, compile the witness and the reduction with the following commands.
 
 ```sh

@@ -1,6 +1,6 @@
 """Integer certificate for the 492-vertex base with offsets (1, 22, 9, 34)."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 
 # Each representative contributes all 41 translates by multiples of twelve.
 FAMILIES = (
@@ -73,5 +73,50 @@ def verify():
     return len(seen), lower, odd_vertices
 
 
+def layer_change(v, w):
+    if v % 12 == 10 and w == v + 1:
+        return 1
+    if w % 12 == 10 and v == w + 1:
+        return -1
+    return 0
+
+
+def verify_covers():
+    graph = base_graph()
+    parity = defaultdict(Counter)
+    for family, (_, representative) in enumerate(FAMILIES):
+        for shift in range(0, 492, 12):
+            cycle = [(v+shift) % 492 for v in representative]
+            layer = 0
+            for i, v in enumerate(cycle):
+                w = cycle[(i+1) % 14]
+                if family < 3:
+                    outside, = graph[v] - {cycle[i-1], w}
+                    parity[v, layer][outside] += 1
+                layer += layer_change(v, w)
+            assert layer == 0
+
+    odd_vertices = 0
+    for (v, _), counts in parity.items():
+        possible = {counts[w] % 2 for w in graph[v]}
+        assert len(possible) == 1
+        odd_vertices += possible.pop()
+    assert odd_vertices % 2 != (3 * 41 * 5) % 2
+
+    # A closed walk of total layer change one makes every finite lift connected.
+    walk = (0, 6, 10, 9, 213, 214, 215, 211, 79, 439, 443, 440, 2, 5, 4)
+    assert all(walk[i-1] in graph[v] for i, v in enumerate(walk))
+    assert sum(layer_change(walk[i-1], v) for i, v in enumerate(walk)) == 1
+    reachable = {0}
+    frontier = [0]
+    for v in frontier:
+        for w in graph[v] - reachable:
+            reachable.add(w)
+            frontier.append(w)
+    assert len(reachable) == 492
+    return odd_vertices
+
+
 if __name__ == '__main__':
     print('cycles, weighted bound, odd vertices:', *verify())
+    print('odd vertices in the integer-layer certificate:', verify_covers())

@@ -15,3 +15,15 @@ The calculation below uses only Python's standard library. It checks each listed
 ```sh
 python3 obstruction_492.py
 ```
+
+## A connected family of unbounded order
+
+For every positive integer m, take m layers of the 492-vertex base. An edge from v ≡ 10 (mod 12) to v + 1 goes up one layer modulo m, and its reverse goes down one. Every other edge stays in the same layer. **Every H7/H15 expansion of this connected cubic graph on 492m base vertices has a 64-cycle.** Both the sizes and the orientations of the cells may vary freely between layers.
+
+Each of the 533 selected base cycles has net layer change zero over the integers. It therefore gives one simple 14-cycle per starting layer. Summing over all layers multiplies each local weighted contribution and the lower bound by m in the aggregate. More explicitly, at each copy of a given vertex the three possible weighted contributions are precisely its three values on the original base. The total upper bound equals 58,220m. If all selected cycles have at least five outside marks, all of them have exactly five.
+
+Start the first three listed families at layer zero and follow their 123 cycles using integer layer coordinates. At each visited pair (vertex, layer), all three port choices contribute the same parity. Exactly 82 pairs always contribute odd parity. This remains an even total after layer coordinates are reduced modulo any m, since identifying vertices simply requires their port choices to agree. Yet the 123 cycles would contribute 615 outside marks. The same argument from the base case now supplies a 64-cycle.
+
+The verifier also exhibits a closed walk in the connected base with net displacement one. Repeating it reaches every layer over its starting vertex, proving connectivity for each m. The theorem gives an infinite family on which port optimization for this construction can be skipped. [Integer-layer certificate](obstruction_492.py)
+
+A separate Lean theorem verifies the algebraic obstruction for the thirteen base-incidence rows at any odd orbit size. Its hypotheses are integer port counts with nonnegative entries, an equal odd total across each triple, and the thirteen lower bounds on outside marks. It concludes those hypotheses are contradictory. The graph incidences and the extension to all layer counts are checked by the Python certificate above. [Lean proof](../lean/Erdos64PortParity.lean)

@@ -1,0 +1,10 @@
+import Erdos64TerminalIdentification
+#print axioms Erdos64TerminalSpectrum.path_sum_of_two_terminal_union
+#print axioms Erdos64TerminalSpectrum.double_identification
+#print axioms Erdos64TerminalSpectrum.double_with_links
+#print axioms Erdos64TerminalSpectrum.three_shifts
+#print axioms Erdos64TerminalSpectrum.both_parities
+#print axioms Erdos64TerminalSpectrum.mersenne_path
+#print axioms Erdos64TerminalIdentification.path_of_identification
+#print axioms Erdos64TerminalIdentification.path_length_from_quotient
+#print axioms Erdos64TerminalIdentification.short_terminal_path

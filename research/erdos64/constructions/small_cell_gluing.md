@@ -4,7 +4,7 @@ Let a finite connected bridgeless cubic graph be an expansion of a cubic base. E
 
 **The expansion contains a cycle of power-of-two length if**
 \[
-17n_{15}+3n_{7,s}+n_{7,a}\ \ge\ 3(n_1+n_3).
+17n_{15}+3n_{7,s}+n_{7,a}+11\ \ge\ 3(n_1+n_3).
 \]
 This holds at arbitrary base order and in every arrangement of the ports. If there is a cell outside the listed types, its internal dyadic cycle already gives the conclusion by the complete census through order 23. In particular, the statement applies to partitions of a connected 3-edge-connected cubic graph into connected shores of order at most 23 with three boundary edges each. A shore with more than one vertex has distinct ports in that setting. If two boundary edges touched one vertex, deleting that vertex from the shore would leave a nonempty set with at most two boundary edges. [Three-port spectra through order 22](three_port_census_22/README.md) · [Order-23 census](three_port_23/README.md)
 
@@ -36,10 +36,10 @@ In fact that power of two is at most \(2L-2\). When \(L\) is a power of two the 
 \[
 S\le -12(1-1/M).
 \]
-For a connected simple cubic base with \(b\) vertices, the fundamental cycles of a spanning tree give \(M=2^{b/2+1}\). A counterexample can therefore have \(S\) at most −11 for \(b=4\) and at most −12 for \(b\ge6\).
+For a connected simple cubic base with \(b\) vertices, the fundamental cycles of a spanning tree give \(M=2^{b/2+1}\). Every simple cubic base has at least four vertices and thus at least eight even edge subsets. The total slack is even because all five cell slacks are odd and the base has an even number of vertices. The bound forces **total slack at most −12** at every connected base order.
 
 ## Lean proofs
 
-The finite-cell library names five concrete graph templates and gives 144 explicit simple paths. Lean checks their adjacency, distinct vertices, endpoints, and lengths for every ordered pair of different ports and every length in its prescribed transit interval. The main theorem, `Erdos64ConcreteExpansion.Expansion.contains_dyadic`, takes a nonempty bridgeless base, a port indexing, disjoint injective graph homomorphisms for its cells, adjacency across each connecting edge, and the density inequality. It constructs the cyclic ordering and every transit window used by the proof. The ambient graph may have additional vertices and edges. The theorem applies at arbitrary base order and for every port assignment. The independent exhaustive census identifies which small shores have these shapes. The sharper bound involving \(M\) is proved above.
+The finite-cell library names five concrete graph templates and gives 144 explicit simple paths. Lean checks their adjacency, distinct vertices, endpoints, and lengths for every ordered pair of different ports and every length in its prescribed transit interval. The main theorem, `Erdos64ConcreteExpansion.Expansion.contains_dyadic_of_slack`, takes a connected bridgeless base, a port indexing, disjoint injective graph homomorphisms for its cells, adjacency across each connecting edge, and the density inequality. It constructs the cyclic ordering and every transit window used by the proof. The ambient graph may have additional vertices and edges. The theorem applies at arbitrary base order and for every port assignment. The independent exhaustive census identifies which small shores have these shapes. Lean also checks the sharper bound involving the number of even edge subsets. Its spanning-subgraph argument shows that each extra edge at least doubles their number.
 
 [Explicit templates and path certificates](../lean/Erdos64CellTemplates.lean) · [Main theorem](../lean/Erdos64ConcreteExpansion.lean) · [Cycle lifting](../lean/Erdos64GluingWindows.lean) · [Profiles](../lean/Erdos64SmallCells.lean) · [Even-subgraph averaging](../lean/Erdos64BridgelessWeights.lean) · [Incidence identities](../lean/Erdos64WeightedGluing.lean) · [Axiom audit](small_cell_gluing_axioms.txt)

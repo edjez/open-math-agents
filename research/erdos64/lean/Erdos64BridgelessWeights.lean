@@ -61,8 +61,10 @@ private def edgeCount (G : SimpleGraph V) : ℕ := (edges G).card
 private theorem edges_subset {G H : SimpleGraph V} (h : G ≤ H) : edges G ⊆ edges H :=
   edgeFinset_subset_edgeFinset.mpr h
 
-private abbrev EvenGraphs (G : SimpleGraph V) :=
+abbrev EvenGraphs (G : SimpleGraph V) :=
   {H : SimpleGraph V // H ≤ G ∧ ∀ v, Even (H.degree v)}
+
+def evenCount (G : SimpleGraph V) : ℕ := Fintype.card (EvenGraphs G)
 
 private theorem even_symmDiff {G H : SimpleGraph V}
     (evenG : ∀ v, Even (G.degree v)) (evenH : ∀ v, Even (H.degree v)) :
@@ -186,14 +188,14 @@ private theorem average {G : SimpleGraph V} (w : Sym2 V → ℤ)
   obtain ⟨C,hC⟩ := covered_of_bridgeless noBridge e he
   exact edge_average w e C hC
 
-private theorem nonpositive_of_negative_cycles {G : SimpleGraph V} (w : Sym2 V → ℤ)
+private theorem bounded_of_bounded_cycles {G : SimpleGraph V} (w : Sym2 V → ℤ) (limit : ℤ) (limit_nonpos : limit ≤ 0)
     (subcubic : ∀ v, G.degree v ≤ 3)
     (negative : ∀ H : SimpleGraph V, H ≤ G → ∀ (v : V) (p : H.Walk v v),
-      p.IsCycle → weight w p.toSubgraph.spanningCoe < 0) :
+      p.IsCycle → weight w p.toSubgraph.spanningCoe ≤ limit) :
     ∀ H : SimpleGraph V, H ≤ G → (∀ v, Even (H.degree v)) →
-      weight w H ≤ 0 ∧ ((edges H).Nonempty → weight w H < 0) := by
+      weight w H ≤ 0 ∧ ((edges H).Nonempty → weight w H ≤ limit) := by
   suffices h : ∀ n H, edgeCount H = n → H ≤ G →
-      (∀ v, Even (H.degree v)) → weight w H ≤ 0 ∧ ((edges H).Nonempty → weight w H < 0) from
+      (∀ v, Even (H.degree v)) → weight w H ≤ 0 ∧ ((edges H).Nonempty → weight w H ≤ limit) from
     fun H hH even => h _ H rfl hH even
   intro n
   induction n using Nat.strong_induction_on with
@@ -231,7 +233,7 @@ private theorem nonpositive_of_negative_cycles {G : SimpleGraph V} (w : Sym2 V �
           exact even_symmDiff even (degree_of_cycles hp.isCycles_spanningCoe_toSubgraph)
         have rem := (ih (edgeCount R) smaller R rfl (sdiff_le.trans hH) remEven).1
         have neg := negative H hH v p hp
-        change weight w C < 0 at neg
+        change weight w C ≤ limit at neg
         have add : weight w R + weight w C = weight w H := by
           simpa only [weight,redges] using
             (Finset.sum_sdiff (f := w) hsubset)
@@ -249,7 +251,8 @@ theorem exists_nonnegative_cycle {G : SimpleGraph V} (w : Sym2 V → ℤ)
     ∃ H : SimpleGraph V, H ≤ G ∧ ∃ (v : V) (p : H.Walk v v),
       p.IsCycle ∧ 0 ≤ weight w p.toSubgraph.spanningCoe := by
   by_contra! negative
-  have nonpos (J : EvenGraphs G) := nonpositive_of_negative_cycles w subcubic negative
+  have nonpos (J : EvenGraphs G) := bounded_of_bounded_cycles w (-1) (by decide) subcubic
+    (fun H hH v p hp => by have := negative H hH v p hp; omega)
     J.val J.property.1 J.property.2
   obtain ⟨e,he⟩ := someEdge
   obtain ⟨J,hJ⟩ := covered_of_bridgeless noBridge e he
@@ -257,12 +260,145 @@ theorem exists_nonnegative_cycle {G : SimpleGraph V} (w : Sym2 V → ℤ)
   have sumNeg : (∑ J : EvenGraphs G, weight w J.val) < 0 := by
     calc
       (∑ J : EvenGraphs G, weight w J.val) < ∑ _ : EvenGraphs G, (0 : ℤ) :=
-        Finset.sum_lt_sum (fun K _ => (nonpos K).1) ⟨J,mem_univ _,(nonpos J).2 ne⟩
+        Finset.sum_lt_sum (fun K _ => (nonpos K).1) ⟨J,mem_univ _,by have := (nonpos J).2 ne; omega⟩
       _ = 0 := by simp
   have avg := average w noBridge
   have mulNonNeg : 0 ≤ (Fintype.card (EvenGraphs G) : ℤ) * weight w G :=
     mul_nonneg (Int.natCast_nonneg _) nonnegative
   omega
+
+
+/-- A sharp counting test for a cycle heavier than a prescribed nonpositive limit.
+Every nonempty even subgraph is a union of one or more cycles. -/
+theorem heavier_cycle_of_average {G : SimpleGraph V} (w : Sym2 V → ℤ) (limit : ℤ)
+    (hle : limit ≤ 0) (subcubic : ∀ v, G.degree v ≤ 3)
+    (noBridge : ∀ e, e ∈ edges G → ¬ G.IsBridge e)
+    (dense : 2 * ((evenCount G : ℤ) - 1) * limit <
+      (evenCount G : ℤ) * weight w G) :
+    ∃ H : SimpleGraph V, H ≤ G ∧ ∃ (v : V) (p : H.Walk v v),
+      p.IsCycle ∧ limit < weight w p.toSubgraph.spanningCoe := by
+  classical
+  unfold evenCount at dense
+  by_contra! negative
+  let E : EvenGraphs G := ⟨⊥,bot_le,fun _ => by simp⟩
+  have he : weight w E.val = 0 := by
+    have empty : edges E.val = ∅ := by
+      apply Finset.eq_empty_iff_forall_notMem.mpr
+      intro e he
+      have h := mem_edges.mp he
+      change e ∈ (⊥ : SimpleGraph V).edgeSet at h
+      simp at h
+    simp only [weight,empty,Finset.sum_empty]
+  have hn : 0 < Fintype.card (EvenGraphs G) := Fintype.card_pos_iff.mpr ⟨E⟩
+  have bound : (∑ J : EvenGraphs G, weight w J.val) ≤
+      ((Fintype.card (EvenGraphs G) : ℤ)-1)*limit := by
+    rw [← Finset.sum_erase_add _ _ (Finset.mem_univ E),he,add_zero]
+    calc
+      _ ≤ ∑ _J ∈ Finset.univ.erase E, limit := by
+        apply Finset.sum_le_sum
+        intro J hJ
+        apply (bounded_of_bounded_cycles w limit hle subcubic negative J.val J.property.1 J.property.2).2
+        apply SimpleGraph.edgeFinset_nonempty.mpr
+        intro h
+        exact (Finset.mem_erase.mp hJ).1 (Subtype.ext (by exact h))
+      _ = _ := by simp [Finset.card_erase_of_mem, Nat.cast_sub (by omega : 1 ≤ Fintype.card (EvenGraphs G))]
+  have hav := average w noBridge
+  linarith
+
+/-- Adding a nonbridge edge at least doubles the number of even edge subsets. -/
+private theorem double_of_chord {G T : SimpleGraph V} (hT : T ≤ G) (conn : T.Connected)
+    {a b : V} (ha : G.Adj a b) (ht : ¬ T.Adj a b) :
+    let D := G.deleteEdges {s(a,b)}
+    2 * Fintype.card (EvenGraphs D) ≤ Fintype.card (EvenGraphs G) := by
+  classical
+  let D := G.deleteEdges {s(a,b)}
+  have hTD : T ≤ D := by
+    intro x y hxy
+    refine ⟨hT hxy,?_⟩
+    intro eq
+    have eq' : s(x,y) = s(a,b) := eq.1
+    exact ht (show s(a,b) ∈ T.edgeSet from eq' ▸ (show s(x,y) ∈ T.edgeSet from hxy))
+  have connD : D.Connected := conn.mono hTD
+  obtain ⟨v,p,hp,he⟩ := adj_and_reachable_delete_edges_iff_exists_cycle.mp ⟨ha,connD a b⟩
+  let C : EvenGraphs G := ⟨p.toSubgraph.spanningCoe,p.toSubgraph.spanningCoe_le,
+    degree_of_cycles hp.isCycles_spanningCoe_toSubgraph⟩
+  have hit : s(a,b) ∈ edges C.val := by
+    change s(a,b) ∈ edges p.toSubgraph.spanningCoe
+    rw [mem_edges,Subgraph.edgeSet_spanningCoe,p.mem_edges_toSubgraph]
+    exact he
+  let incl (J : EvenGraphs D) : EvenGraphs G :=
+    ⟨J.val,J.property.1.trans (G.deleteEdges_le _),J.property.2⟩
+  have inj : Function.Injective incl := fun _ _ h => Subtype.ext (congrArg (fun X : EvenGraphs G => X.val) h)
+  have miss (J : EvenGraphs D) : s(a,b) ∉ edges (incl J).val := by
+    intro hm
+    have hd := edges_subset J.property.1 hm
+    have h' : s(a,b) ∈ (G.deleteEdges {s(a,b)}).edgeSet := mem_edges.mp hd
+    simp at h'
+  let f : Bool × EvenGraphs D → EvenGraphs G := fun x =>
+    if x.1 then toggle C (incl x.2) else incl x.2
+  have injective : Function.Injective f := by
+    rintro ⟨i,J⟩ ⟨j,K⟩ eq
+    cases i <;> cases j <;> simp only [f,Bool.false_eq_true,if_false,if_true] at eq
+    · exact Prod.ext rfl (inj eq)
+    · exact False.elim (miss J (eq ▸ ((toggle_mem C (incl K) hit).mpr (miss K))))
+    · exact False.elim (miss K (eq ▸ ((toggle_mem C (incl J) hit).mpr (miss J))))
+    · exact Prod.ext rfl (inj ((toggle C).injective eq))
+  simpa only [Fintype.card_prod,Fintype.card_bool] using Fintype.card_le_of_injective f injective
+
+/-- A connected spanning subgraph leaves one independent binary choice for each
+edge outside it. In particular a spanning tree yields the cycle rank bound. -/
+theorem even_count_lower {T : SimpleGraph V} (conn : T.Connected) :
+    ∀ G : SimpleGraph V, T ≤ G →
+      2^((edges G).card-(edges T).card) ≤ Fintype.card (EvenGraphs G) := by
+  classical
+  suffices bound : ∀ n (G : SimpleGraph V), (edges G).card-(edges T).card=n → T ≤ G →
+      2^n ≤ Fintype.card (EvenGraphs G) from fun G le => bound _ G rfl le
+  intro n
+  induction n with
+  | zero =>
+    intro G _ _
+    exact Fintype.card_pos_iff.mpr ⟨⟨⊥,bot_le,fun _ => by simp⟩⟩
+  | succ n ih =>
+    intro G count ht
+    have strict : ¬ edges G ⊆ edges T := fun h => by have := Finset.card_le_card h; omega
+    obtain ⟨e,he,ne⟩ := Finset.not_subset.mp strict
+    induction e using Sym2.ind with
+    | h a b =>
+      let D := G.deleteEdges {s(a,b)}
+      have htd : T ≤ D := by
+        intro x y hxy
+        refine ⟨ht hxy,?_⟩
+        intro eq
+        have eq' : s(x,y) = s(a,b) := eq.1
+        exact ne (mem_edges.mpr (eq' ▸ (show s(x,y) ∈ T.edgeSet from hxy)))
+      have ed : edges D = (edges G).erase s(a,b) := by
+        ext e
+        change e ∈ edges (G.deleteEdges {s(a,b)}) ↔ _
+        simp only [mem_edges,edgeSet_deleteEdges,Set.mem_sdiff,Set.mem_singleton_iff,Finset.mem_erase]
+        tauto
+      have dc : (edges D).card-(edges T).card=n := by
+        rw [ed,Finset.card_erase_of_mem he]
+        omega
+      have small := ih D dc htd
+      have twice := double_of_chord ht conn (mem_edges.mp he) (fun h => ne (mem_edges.mpr h))
+      rw [pow_succ]; dsimp only at twice; change 2*Fintype.card (EvenGraphs D) ≤ _ at twice
+      omega
+
+/-- Every finite connected simple cubic graph has at least eight even edge subsets. -/
+theorem eight_even_of_cubic {G : SimpleGraph V} (conn : G.Connected) (cubic : ∀ v, G.degree v=3) :
+    8 ≤ evenCount G := by
+  obtain ⟨T,ht,tree⟩ := conn.exists_isTree_le
+  have count : (edges T).card+1=Fintype.card V := tree.card_edgeFinset
+  have hand : Fintype.card V * 3 = 2*(edges G).card := by
+    have sum := G.sum_degrees_eq_twice_card_edges
+    rw [show G.edgeFinset = edges G by ext e; exact mem_edgeFinset.trans mem_edges.symm] at sum
+    simpa only [cubic,Finset.sum_const,Finset.card_univ,smul_eq_mul] using sum
+  obtain ⟨v⟩ := conn.nonempty
+  have more := G.degree_lt_card_verts v
+  rw [cubic] at more
+  have exp : 3 ≤ (edges G).card-(edges T).card := by omega
+  exact (Nat.pow_le_pow_right (by decide : 0 < 2) exp).trans (even_count_lower tree.connected G ht)
+
 
 end
 end Erdos64BridgelessWeights

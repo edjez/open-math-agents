@@ -111,12 +111,12 @@ private theorem two_cover {α : Type*} [Fintype α] (h : Fintype.card α = 2)
 
 private theorem unused_ne : ∀ a b : Fin 3, a ≠ b → a ≠ unused a b ∧ b ≠ unused a b := by decide
 
-theorem Expansion.contains_dyadic {B : SimpleGraph I} {G : SimpleGraph V} (e : Expansion B G)
+theorem Expansion.contains_dyadic_refined {B : SimpleGraph I} {G : SimpleGraph V} (e : Expansion B G)
     (someEdge : (Erdos64BridgelessWeights.edges B).Nonempty)
     (noBridge : ∀ edge ∈ Erdos64BridgelessWeights.edges B, ¬ B.IsBridge edge)
-    (density : 0 ≤ ∑ i, kindSlack (e.kind i)) : ∃ k ≥ 2, cycleGraph (2^k) ⊑ G := by
+    (density : Enough B (∑ i, kindSlack (e.kind i))) : ∃ k ≥ 2, cycleGraph (2^k) ⊑ G := by
   classical
-  apply exists_dyadic_of_port_windows e.ports e.kind (fun _ => 1) someEdge noBridge density
+  apply exists_dyadic_of_port_windows_refined e.ports e.kind (fun _ => 1) someEdge noBridge density
   intro H hH i p hp
   let C := p.toSubgraph.spanningCoe
   have hCB : C ≤ B := p.toSubgraph.spanningCoe_le.trans hH
@@ -192,6 +192,41 @@ theorem Expansion.contains_dyadic {B : SimpleGraph I} {G : SimpleGraph V} (e : E
     · exact (unused_ne _ _ (anb t)).2
   · exact fun v _ => ⟨rfl,rfl⟩
 
+theorem Expansion.contains_dyadic {B : SimpleGraph I} {G : SimpleGraph V} (e : Expansion B G)
+    (someEdge : (Erdos64BridgelessWeights.edges B).Nonempty)
+    (noBridge : ∀ edge ∈ Erdos64BridgelessWeights.edges B, ¬ B.IsBridge edge)
+    (density : 0 ≤ ∑ i, kindSlack (e.kind i)) : ∃ k ≥ 2, cycleGraph (2^k) ⊑ G :=
+  e.contains_dyadic_refined someEdge noBridge (Or.inl density)
+
+/-- An avoiding connected cubic expansion has total cell slack at most minus twelve. -/
+theorem Expansion.contains_dyadic_of_slack {B : SimpleGraph I} {G : SimpleGraph V} (e : Expansion B G)
+    (conn : B.Connected)
+    (noBridge : ∀ edge ∈ Erdos64BridgelessWeights.edges B, ¬ B.IsBridge edge)
+    (density : -11 ≤ ∑ i, kindSlack (e.kind i)) : ∃ k ≥ 2, cycleGraph (2^k) ⊑ G := by
+  classical
+  have cubic (i : I) : B.degree i = 3 := by
+    rw [← card_neighborSet_eq_degree,Fintype.card_congr (e.ports i),Fintype.card_fin]
+  have count : 8 ≤ (Erdos64BridgelessWeights.evenCount B : ℤ) := by
+    exact_mod_cast Erdos64BridgelessWeights.eight_even_of_cubic conn cubic
+  let half : Kind → ℤ := ![0,0,3,2,10]
+  have single : ∀ k : Kind, kindSlack k = 2 * half k - 3 := by decide
+  have sum : (∑ i, kindSlack (e.kind i)) = 2*(∑ i, half (e.kind i)) -
+      (Fintype.card I : ℤ)*3 := by
+    simp only [single, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const,
+      Finset.card_univ, nsmul_eq_mul]
+  have hand : Fintype.card I * 3 = 2*B.edgeFinset.card := by
+    simpa only [cubic,Finset.sum_const,Finset.card_univ,smul_eq_mul] using B.sum_degrees_eq_twice_card_edges
+  have handZ : (Fintype.card I : ℤ)*3=2*(B.edgeFinset.card : ℤ) := by exact_mod_cast hand
+  have margin : -10 ≤ ∑ i, kindSlack (e.kind i) := by omega
+  obtain ⟨i⟩ := conn.nonempty
+  let j := (e.ports i).symm 0
+  have someEdge : (Erdos64BridgelessWeights.edges B).Nonempty := ⟨s(i,j.val),mem_edgeFinset.mpr j.property⟩
+  apply e.contains_dyadic_refined someEdge noBridge (Or.inr ?_)
+  have prod := mul_le_mul_of_nonneg_left margin (show 0 ≤ (Erdos64BridgelessWeights.evenCount B : ℤ) by omega)
+  linarith
+
+#print axioms Expansion.contains_dyadic_of_slack
+#print axioms Expansion.contains_dyadic_refined
 #print axioms Expansion.contains_dyadic
 end
 end Erdos64ConcreteExpansion

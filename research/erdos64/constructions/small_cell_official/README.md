@@ -1,0 +1,1 @@
+The reduction treats connected bridgeless cubic graphs. The first step proves the dyadic cycle whenever there is a placement of the five cells with total slack at least −11. Its complete one-file proof uses the pinned Mathlib and the reduction. The remaining step covers graphs for which every placement has slack at most −12.

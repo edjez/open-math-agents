@@ -26,10 +26,36 @@ def CycleWindows.lower {G : SimpleGraph V} (placement : CycleWindows (I := I) G)
 def CycleWindows.upper {G : SimpleGraph V} (placement : CycleWindows (I := I) G) : ℕ :=
   ∑ i ∈ placement.cells.toFinset, (placement.windows i).hi
 
+/-- The total slack, adjusted for the empty even subgraph. -/
+def Enough (B : SimpleGraph I) (s : ℤ) : Prop :=
+  0 ≤ s ∨ -12 * ((evenCount B : ℤ)-1) < (evenCount B : ℤ)*s
+
 /-- If cycle weights are twice the corresponding upper sums minus four times
 the lower sums, a nonnegative total weight on the base forces a dyadic cycle
 in the expanded graph. The weighing convention comes from assigning weight
 `(sum of port-pair slacks) - 2*(slack of the omitted pair)` to each half-edge. -/
+theorem exists_dyadic_of_weights_refined {B : SimpleGraph I} {G : SimpleGraph V} (w : Sym2 I → ℤ)
+    (someEdge : (edges B).Nonempty) (subcubic : ∀ i, B.degree i ≤ 3)
+    (noBridge : ∀ e, e ∈ edges B → ¬ B.IsBridge e)
+    (density : Enough B (weight w B))
+    (placed : ∀ H : SimpleGraph I, H ≤ B → ∀ (i : I) (p : H.Walk i i), p.IsCycle →
+      ∃ placement : CycleWindows (I := I) G,
+        3 ≤ placement.lower ∧
+        weight w p.toSubgraph.spanningCoe = 2*((placement.upper : ℤ)-2*(placement.lower : ℤ))) :
+    ∃ k ≥ 2, cycleGraph (2^k) ⊑ G := by
+  have heavy : ∃ H : SimpleGraph I, H ≤ B ∧ ∃ (i : I) (p : H.Walk i i),
+      p.IsCycle ∧ -6 < weight w p.toSubgraph.spanningCoe := by
+    rcases density with h | h
+    · obtain ⟨H,hH,i,p,hp,hw⟩ := exists_nonnegative_cycle w someEdge subcubic noBridge h
+      exact ⟨H,hH,i,p,hp,by omega⟩
+    · apply heavier_cycle_of_average w (-6) (by decide) subcubic noBridge
+      rwa [show 2 * ((evenCount B : ℤ) - 1) * (-6) = -12 * ((evenCount B : ℤ)-1) by ring]
+  obtain ⟨H,hH,i,p,hp,hw⟩ := heavy
+  obtain ⟨placement,large,eq⟩ := placed H hH i p hp
+  have dense : 2*placement.lower-2 ≤ placement.upper := by omega
+  exact lift_dyadic placement.windows placement.cells placement.distinct placement.nonempty
+    (fun h => placement.disjoint h) placement.next placement.closing large dense
+
 theorem exists_dyadic_of_weights {B : SimpleGraph I} {G : SimpleGraph V} (w : Sym2 I → ℤ)
     (someEdge : (edges B).Nonempty) (subcubic : ∀ i, B.degree i ≤ 3)
     (noBridge : ∀ e, e ∈ edges B → ¬ B.IsBridge e)
@@ -38,12 +64,8 @@ theorem exists_dyadic_of_weights {B : SimpleGraph I} {G : SimpleGraph V} (w : Sy
       ∃ placement : CycleWindows (I := I) G,
         3 ≤ placement.lower ∧
         weight w p.toSubgraph.spanningCoe = 2*((placement.upper : ℤ)-2*(placement.lower : ℤ))) :
-    ∃ k ≥ 2, cycleGraph (2^k) ⊑ G := by
-  obtain ⟨H,hH,i,p,hp,nonneg⟩ := exists_nonnegative_cycle w someEdge subcubic noBridge nonnegative
-  obtain ⟨placement,large,eq⟩ := placed H hH i p hp
-  have dense : 2*placement.lower-2 ≤ placement.upper := by omega
-  exact lift_dyadic placement.windows placement.cells placement.distinct placement.nonempty
-    (fun h => placement.disjoint h) placement.next placement.closing large dense
+    ∃ k ≥ 2, cycleGraph (2^k) ⊑ G :=
+  exists_dyadic_of_weights_refined w someEdge subcubic noBridge (Or.inl nonnegative) placed
 
 /-- The small-library density threshold, stated through its edge and
 cycle balance identities. The local weights are independent of the
@@ -130,10 +152,10 @@ private theorem contribution_of_pair {B C : SimpleGraph I} (hCB : C ≤ B)
 /-- To use an actual base cycle, supply the list of visited cells with their
 linked windows and indicate which port index it omits at each visited cell.
 The global and cycle weight identities follow from these local conditions. -/
-theorem exists_dyadic_of_port_windows {B : SimpleGraph I} {G : SimpleGraph V}
+theorem exists_dyadic_of_port_windows_refined {B : SimpleGraph I} {G : SimpleGraph V}
     (ports : PortIndex B) (kind : I → Fin 5) (special : I → Fin 3)
     (someEdge : (edges B).Nonempty) (noBridge : ∀ e, e ∈ edges B → ¬ B.IsBridge e)
-    (density : 0 ≤ ∑ i, kindSlack (kind i))
+    (density : Enough B (∑ i, kindSlack (kind i)))
     (placed : ∀ H : SimpleGraph I, ∀ hH : H ≤ B,
       ∀ (i : I) (p : H.Walk i i), p.IsCycle →
       ∃ (place : CycleWindows (I := I) G) (unusedPort : I → Fin 3),
@@ -149,8 +171,8 @@ theorem exists_dyadic_of_port_windows {B : SimpleGraph I} {G : SimpleGraph V}
   have cubic (i : I) : B.degree i ≤ 3 := by
     rw [← card_neighborSet_eq_degree, Fintype.card_congr (ports i)]
     decide
-  apply exists_dyadic_of_small_cells kind w someEdge cubic noBridge
-    (total_balance ports kind special) density
+  apply exists_dyadic_of_weights_refined w someEdge cubic noBridge
+    ((total_balance ports kind special) ▸ density)
   intro H hH i p hp
   obtain ⟨place,unusedPort,large,visited,missing,profile⟩ := placed H hH i p hp
   let C := p.toSubgraph.spanningCoe
@@ -177,6 +199,23 @@ theorem exists_dyadic_of_port_windows {B : SimpleGraph I} {G : SimpleGraph V}
       exact Fintype.sum_eq_zero _ fun j => (he ((visited v).mpr ⟨j.val,j.property⟩)).elim
   rw [byLocal]
   simp only [g,CycleWindows.lower,CycleWindows.upper,Nat.cast_sum,← Finset.mul_sum,Finset.sum_sub_distrib]
+
+
+theorem exists_dyadic_of_port_windows {B : SimpleGraph I} {G : SimpleGraph V}
+    (ports : PortIndex B) (kind : I → Fin 5) (special : I → Fin 3)
+    (someEdge : (edges B).Nonempty) (noBridge : ∀ e, e ∈ edges B → ¬ B.IsBridge e)
+    (density : 0 ≤ ∑ i, kindSlack (kind i))
+    (placed : ∀ H : SimpleGraph I, ∀ hH : H ≤ B,
+      ∀ (i : I) (p : H.Walk i i), p.IsCycle →
+      ∃ (place : CycleWindows (I := I) G) (unusedPort : I → Fin 3),
+        3 ≤ place.lower ∧
+        (∀ v, v ∈ place.cells ↔ (p.toSubgraph.spanningCoe.neighborSet v).Nonempty) ∧
+        (∀ v ∈ place.cells, ∀ j : p.toSubgraph.spanningCoe.neighborSet v,
+          ports v ⟨j.val,hH (p.toSubgraph.spanningCoe_le j.property)⟩ ≠ unusedPort v) ∧
+        (∀ v ∈ place.cells, (place.windows v).lo = low (kindProfiles (kind v) (special v) (unusedPort v)) ∧
+          (place.windows v).hi = high (kindProfiles (kind v) (special v) (unusedPort v)))) :
+    ∃ k ≥ 2, cycleGraph (2^k) ⊑ G :=
+  exists_dyadic_of_port_windows_refined ports kind special someEdge noBridge (Or.inl density) placed
 
 
 end

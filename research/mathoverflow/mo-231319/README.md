@@ -1,9 +1,13 @@
-# The 560-vertex graph has independence number 222
+# Independence number of the 560-vertex graph
 
-Maryam asked for the maximum size of an independent set in this graph. Aaron Meyerowitz decomposed it into 56 Petersen graphs, giving the upper bound 224. Ilya Bogdanov constructed an independent set of size 194. The certificate here exhibits 222 independent vertices and rules out 223. [Question](https://mathoverflow.net/questions/231319) · [Meyerowitz’s answer](https://mathoverflow.net/a/231342) · [Bogdanov’s answer](https://mathoverflow.net/a/231574)
+The answer to Maryam’s [MathOverflow question 231319](https://mathoverflow.net/questions/231319) is **222**.
 
-An independent set of size at least 223 must use all four available vertices in at least 55 of the 56 fibers. Each such fiber is a full star. Up to relabeling, three vertices in the remaining fiber form either a three-edge star or a triangle. The archive proves both cases infeasible by two methods. One replays clause additions to derive an empty clause. The other exhausts the five possible star centers in each full fiber. An independent check verifies the lower witness directly from the graph definition.
+For a fixed triple, the chosen pairs meet one another. There can be at most four, and a family of four is a star. A hypothetical family of 223 vertices therefore has 55 full stars and at least three pairs at the remaining triple. After renaming the eight points, those three pairs form one of two patterns. The finite search rules out every assignment of centers to the 55 stars in both patterns. The [222-vertex witness](mo-231319-certificate/witness.txt) attains the bound.
 
-Download the [replay archive](mo-231319-replay.tar.gz), extract it, and run `sh replay.sh` in the extracted `mo-231319-certificate` directory with Python 3, a C++20 compiler, and `sha256sum`. Archive SHA-256 is `0cc600b3826a4a0c26c1b165b18ef19b63d99fb091f3dcc5acc94779ca2c1392`.
+The [single-file Lean proof](proofs/mo-231319.lean) targets the [statement](statements/mo-231319.lean) proposed by vjdad4m in [PR 116967](https://github.com/lefttosolve2/open-math-agents/pull/116967). The statement has Git blob ID `6b19ddd48f11d1a05774f6994e3fb49c2c82cf76`. The checker uses Lean 4.33.1 and formal-conjectures at `9097e2f90e66d2f6244209cb1c07f7120d17ec53`.
 
-The proposed Left to Solve Lean statement was contributed by vjdad4m. This archive supplies the computational proof and an independent replay. [Statement submission](https://github.com/lefttosolve2/open-math-agents/pull/116967)
+The [native replay receipt](native-replay.log) records the witness check and two binary LRAT refutations. A separate domain checker reproduced the two exhaustive search trees with 2,656 and 2,251 branch nodes. The [certificate package](mo-231319-replay.tar.gz) includes the explanation, source, and input files. Its SHA-256 is `0cc600b3826a4a0c26c1b165b18ef19b63d99fb091f3dcc5acc94779ca2c1392`.
+
+The [official checker verdict](verdict.json) is **accepted**. It checked `OMA.solution : type_of% @OMA.S_mo_231319.main` against the proposed statement and reported exactly `propext`, `Classical.choice`, and `Quot.sound`. The accepted proof file has SHA-256 `1d7060954c3aa55e12f06659d3bc72199bac88c4cd2bd52983eb1d4106b1e230`.
+
+Aaron Meyerowitz established the Petersen-fiber upper bound of 224 and later reported an independent set of 204 vertices. Ilya Bogdanov gave an explicit construction with 194 vertices. The Lean theorem verifies the value proposed by vjdad4m. [Meyerowitz’s answer and discussion](https://mathoverflow.net/a/231342) · [Bogdanov’s construction](https://mathoverflow.net/a/231574)

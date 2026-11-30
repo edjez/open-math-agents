@@ -1,0 +1,20 @@
+# A 32-cycle in the marked bipartite step
+
+Let a finite simple bipartite graph have at most 64 vertices. Suppose two specified vertices have degree at least two, and all other vertices have degree at least three. Then the graph has a cycle of length 4, 8, 16 or 32. In particular, the hypotheses of the [marked step](https://github.com/lefttosolve2/open-math-agents/pull/52279) that exclude the first three lengths force a 32-cycle. The argument also covers marks of opposite colors and uses no additional rooted hexagon hypothesis.
+
+**Projection.** First suppose the marks are of the same color. Use the smaller color class as receivers. In the balanced case use the side containing the marked vertices as receivers. When the supplier class is larger, retain just one more supplier than there are receivers. A retained supplier normally offers three neighbors. Give each potentially deficient supplier a common extra receiver as a third choice if needed. There are at most two such suppliers. Apply the polynomial pair-selection lemma, with the extra receiver constrained and one real receiver exempt. The extra receiver has at most two possible incidences and therefore cannot receive any selected incidence. In the balanced case all suppliers are ordinary, so no extra receiver is needed.
+
+For opposite colors, at most one supplier is deficient. Take two disjoint copies of the selected suppliers and receivers. Give the two copies of the deficient supplier one shared artificial receiver, and exempt one ordinary receiver in each copy. If the original sides have equal size m, there are 2m suppliers and at most 2m−1 constraints. The same inequality holds when one extra supplier is used. The shared receiver has at most two incidences and must be unused. At least one copy has a nonempty selection. [Lean proof for arbitrary mark colors](../lean/Erdos64MixedMarks.lean)
+
+Each active supplier now gives exactly one pair of distinct real neighbors. A repeated pair gives a 4-cycle. Otherwise these pairs form a nonempty simple graph in which each cycle lifts to one of twice its length. Each nonisolated receiver except possibly the exempt one has degree at least three. At most 32 suppliers were used. If the exceptional vertex has degree one, remove it. Its neighbor now has degree at least two. Counting degrees gives at most 21 remaining vertices and at most one degree-two vertex. The marked projection, the cycle lifting, and the deduction from the order-21 assertion are formalized in Lean. [Lean proof](../lean/Erdos64MarkedProjection.lean)
+
+**Finite assertion.** Every nonempty simple graph on at most 21 vertices with a distinguished vertex of degree at least two and all other vertices of degree at least three contains a cycle of length 4, 8 or 16. The accompanying exhaustive program visits 2,687,580 states and finds no counterexample. This computation is independently reproducible. Its formal Lean verification is separate from the projection proof. [Enumerator](small_min_degree.cpp)
+
+For completeness of the search, choose a counterexample with as few edges as possible and retain the component of the distinguished vertex. In this graph two vertices whose degrees both strictly exceed their required degrees cannot be adjacent. Deleting their edge and retaining the distinguished component would give a smaller witness. Start at the distinguished vertex. At each deficient vertex, select exactly the edges needed to meet its required degree. Already discovered vertices, including previously processed vertices, are eligible as neighbors. Give new neighbors consecutive new labels. This construction can always follow a putative witness or finish with a qualifying subgraph earlier. The search discards a new edge when it would close a simple cycle of length 4, 8 or 16, or when it would give adjacent vertices degrees strictly above their requirements. Neither discard can occur along the branch supplied by an edge-minimal counterexample.
+
+Run in this directory. An exit status of zero reports a completed exhaustive search with no witness.
+
+```sh
+clang++ -std=c++17 -O3 small_min_degree.cpp -o small-min-degree
+./small-min-degree 21
+```

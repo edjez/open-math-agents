@@ -12,8 +12,10 @@ The [Lean source archive](erdos64-short-theta-lean.tar.gz) contains all five pro
 
 A second argument covers every cubic base on at most 30 vertices that has a spanning collection of vertex-disjoint squares. Each of its five-cell expansions contains a cycle of length 4, 8, 16 or 32. The same local constraints exclude a chain of three disjoint squares with two joining edges between each consecutive pair, at arbitrary order. [Square-factor proof](square_factor_exclusion.md)
 
+Lean verifies the exact restriction on two joining edges and the obstruction on a chain of three squares. The proofs lift the certified cycle windows through the five-cell expansion. A clean rebuild with Lean 4.33.1 uses only the three standard axioms. [Lean proof](Erdos64SquareChain.lean) · [Replay log](lean-replay.log)
+
 For an avoiding assignment, the forced K₂,₃ pattern can be contracted to one symmetric seven-vertex cell. The base stays simple and cubic and loses four vertices. Matching the three ports gives an isomorphism of the full expanded graphs, preserving every cycle length. This global step is given as a written proof. [Contraction argument](global_k23_contraction.md)
 
-The [source and replay bundle](erdos64-short-cycle-bases.tar.gz) includes the earlier Lean modules, the finite transit tables, the small high-girth censuses, and all 25 native solver receipts. Its SHA-256 is `bb6bd0eed2aabe260131b9fe1f70dcd7c7530c8cfa60a4085d5f27acae236e26`.
+The [source and replay bundle](erdos64-short-cycle-bases.tar.gz) includes the Lean modules, the independent audit, the finite transit tables, the small high-girth censuses, and all 25 native solver receipts. Its SHA-256 is `4801e1cb5adc7599eca752a27603d95bacf9bf60fe55692b2b956c62c180d5c4`.
 
 An independent Python checker rebuilt the five cell graphs and ruled out all 879 labelled quotient supports considered on at most seven squares. It also reproduced all 36 labellings in the port-preserving contraction. [Independent audit and replay](independent_audit/)

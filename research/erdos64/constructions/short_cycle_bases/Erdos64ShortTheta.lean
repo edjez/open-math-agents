@@ -17,6 +17,7 @@ def HasForbidden {V : Type*} (G : SimpleGraph V) : Prop :=
 
 private abbrev maxLow : Kind → ℕ := ![1, 2, 3, 4, 6]
 
+/-- A forbidden length falls in the window even at the largest permitted minima. -/
 def Forced (ks : List Kind) : Prop :=
   ∃ k : Fin 4, (ks.map maxLow).sum ≤ 2 ^ (k.val + 2) ∧
     2 ^ (k.val + 2) ≤ (ks.map size).sum
@@ -32,6 +33,7 @@ private theorem profile_bounds :
 private def TrianglePattern (ks : List Kind) : Prop :=
   ks.count 0 = 3 ∨ (ks.count 0 = 1 ∧ (ks.count 1 = 2 ∨ ks.count 3 = 2))
 
+/-- The two possible multisets of cell kinds for a square in an avoiding expansion. -/
 def SquarePattern (ks : List Kind) : Prop :=
   (ks.count 0 = 3 ∧ ks.count 1 = 1) ∨
     (ks.count 0 = 1 ∧ ks.count 1 = 2 ∧ ks.count 3 = 1)
@@ -163,6 +165,7 @@ def diamond : Edges 4 := [(0,1),(0,2),(2,1),(0,3),(3,1)]
 def theta133 : Edges 6 := [(0,1),(0,2),(2,3),(3,1),(0,4),(4,5),(5,1)]
 def k23 : Edges 5 := [(0,2),(2,1),(0,3),(3,1),(0,4),(4,1)]
 
+/-- The cell kinds on an embedded circuit of an avoiding expansion cannot force a length. -/
 theorem no_forced_circuit (e : Expansion B G) (avoid : ¬ HasForbidden G)
     {n m : ℕ} {v : Fin n ↪ I} {fig : Edges n} (h : Realizes B v fig)
     (row : Fin m → Fin n) (inj : Function.Injective row) (large : 3 ≤ m)
@@ -296,6 +299,7 @@ theorem k23_unique_pattern (e : Expansion B G) (avoid : ¬ HasForbidden G)
   · exact k23_bad_first e avoid v h first second t2 t3 t4
   · exact k23_bad_first e avoid _ (swap_realizes h) second first t2 t3 t4
 
+/-- The four distinct cyclically joined vertices of an avoiding expansion obey the square pattern. -/
 theorem square_pattern_of_edges (e : Expansion B G) (avoid : ¬ HasForbidden G)
     (a b c d : I) (distinct : [a,b,c,d].Nodup)
     (ab : B.Adj a b) (bc : B.Adj b c) (cd : B.Adj c d) (da : B.Adj d a) :

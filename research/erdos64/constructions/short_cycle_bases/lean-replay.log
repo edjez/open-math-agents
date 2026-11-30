@@ -1,0 +1,13 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0df444a360eaa60ab8c11dca51a86af692955474
+'Erdos64CellTemplates.port_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64ConcreteExpansion.Expansion.contains_dyadic_of_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64ConcreteExpansion.Expansion.contains_dyadic_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64ConcreteExpansion.Expansion.contains_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64ShortTheta.diamond_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64ShortTheta.theta133_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64ShortTheta.k23_unique_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64ShortTheta.k23_no_shared_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64ShortTheta.k23_merged_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64SquareChain.paired_squares_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64SquareChain.square_chain_forces' depends on axioms: [propext, Classical.choice, Quot.sound]

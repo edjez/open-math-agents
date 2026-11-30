@@ -42,3 +42,7 @@ The [complete 381-case reduction](formal-381-reduction.tar.gz) contains Lean sou
 The [exact CNF compiler and its Lean proof](exact-cnf-381.tar.gz) show that a 51-edge induced path would satisfy one of the 381 numbered formulas. The Linux Lean compiler exported 119,440,941 bytes of DIMACS, covering 6,951,805 clauses. All 381 files matched the independently certified inputs byte for byte. The remaining all-Lean step is reflection of the seven-cube LRAT refutations.
 
 A [complete kernel replay for seven-cube case 371](kernel-shard371-checked.tar.gz) checks the empty clause directly from the literal input formula. The final proof uses 4,221 original clauses, 25,251 derived clauses and 428,970 unit-resolution operations. The formula-level axiom audit uses only `propext` and `Quot.sound`. The archive SHA-256 is `76a0c2fc66b687e49e76ef7f8d39f97b298df7250a1ed6c4f54471556d6c247d`.
+
+## A representative case for the original cube graph
+
+In case 371, Lean proves CaseLift.no_canonical_trace for the original graph semantics. All 4,221 retained premises refer to the ordered geometric clauses checked in the DIMACS input. This joins the earlier resolution proof to the graph theorem for that case. The graph archive has SHA-256 e33f5b6221f32d4cb3885d1cd107aeda60b193615b4a39b011a0ba05f78f4f43. The replay driver includes the manifest of all 381 cases, per-case checkpointing, exact clause matching, and an aggregate checker that requires every individual case. Its SHA-256 is b69adbe85a94b6638b790afc2c3bd38f2b1bd556ff9f5da76423824fad90f54a.

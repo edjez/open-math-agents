@@ -1,0 +1,278 @@
+[
+  {
+    "n": 1,
+    "edges": [],
+    "d": 3,
+    "size": 22,
+    "alpha_input": 1,
+    "alpha_output": 10
+  },
+  {
+    "n": 1,
+    "edges": [],
+    "d": 4,
+    "size": 38,
+    "alpha_input": 1,
+    "alpha_output": 18
+  },
+  {
+    "n": 1,
+    "edges": [],
+    "d": 5,
+    "size": 58,
+    "alpha_input": 1,
+    "alpha_output": 28
+  },
+  {
+    "n": 2,
+    "edges": [
+      [
+        0,
+        1
+      ]
+    ],
+    "d": 3,
+    "size": 30,
+    "alpha_input": 1,
+    "alpha_output": 13
+  },
+  {
+    "n": 2,
+    "edges": [
+      [
+        0,
+        1
+      ]
+    ],
+    "d": 4,
+    "size": 58,
+    "alpha_input": 1,
+    "alpha_output": 26
+  },
+  {
+    "n": 2,
+    "edges": [
+      [
+        0,
+        1
+      ]
+    ],
+    "d": 5,
+    "size": 94,
+    "alpha_input": 1,
+    "alpha_output": 43
+  },
+  {
+    "n": 4,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "d": 3,
+    "size": 46,
+    "alpha_input": 2,
+    "alpha_output": 20
+  },
+  {
+    "n": 4,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "d": 4,
+    "size": 98,
+    "alpha_input": 2,
+    "alpha_output": 44
+  },
+  {
+    "n": 4,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "d": 5,
+    "size": 166,
+    "alpha_input": 2,
+    "alpha_output": 76
+  },
+  {
+    "n": 4,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "d": 3,
+    "size": 46,
+    "alpha_input": 3,
+    "alpha_output": 21
+  },
+  {
+    "n": 4,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "d": 4,
+    "size": 98,
+    "alpha_input": 3,
+    "alpha_output": 46
+  },
+  {
+    "n": 4,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "d": 5,
+    "size": 166,
+    "alpha_input": 3,
+    "alpha_output": 79
+  },
+  {
+    "n": 5,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "d": 3,
+    "size": 40,
+    "alpha_input": 2,
+    "alpha_output": 17
+  },
+  {
+    "n": 5,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "d": 4,
+    "size": 100,
+    "alpha_input": 2,
+    "alpha_output": 44
+  },
+  {
+    "n": 5,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "d": 5,
+    "size": 180,
+    "alpha_input": 2,
+    "alpha_output": 81
+  }
+]

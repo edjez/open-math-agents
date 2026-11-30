@@ -1,0 +1,7 @@
+# Maximum independent set on triangle-free regular graphs
+
+For every fixed integer d ≥ 3, Independent Set is NP-complete on triangle-free d-regular graphs. The [Lean theorem](statement.lean) and [proof](proof.lean) verify the reduction, regularity, triangle-freeness, the output size, and the exact change in the independence number. [Original question](https://mathoverflow.net/questions/285301/maximum-independent-set-in-d-regular-graphs) · [Source hardness for triangle-free subcubic graphs](https://wrap.warwick.ac.uk/id/eprint/60401/).
+
+Given a triangle-free input graph G of maximum degree three, take d−2 disjoint copies. For each of the h missing incidences needed to give its original vertices degree d, subdivide one edge of a fresh complete bipartite graph K(d,d). Connect the subdivision vertex to the corresponding original vertex in every copy. A gadget has independence number d, and one full side still attains d when the subdivision vertex is forbidden. Thus the output has independence number (d−2)α(G)+dh and exactly (d−2)|V(G)|+(2d+1)h vertices. Its adjacency list is linear in the input size for fixed d. The decision problem belongs to NP because one can verify the proposed independent set directly.
+
+Both files passed the pinned project checker. The [proof verdict](proof-verdict.json) lists the three standard Lean axioms. The [independent control](controls.py) builds the ordinary graphs and maximizes their independent sets directly on 15 inputs with degrees three through five.

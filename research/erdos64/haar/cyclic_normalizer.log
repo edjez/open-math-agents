@@ -1,0 +1,20 @@
+'Erdos64Conjugation.ofLocalRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64Conjugation.ofTwoRails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64Conjugation.ofNegativeDoubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64Conjugation.ofAlternatingRails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64Conjugation.ofGenericConjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64Conjugation.ofDoublingMultiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64Conjugation.ofNegativeDoublingMultiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64Conjugation.ofOddCyclicNormalizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64Conjugation.ofInversionMultiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64Conjugation.ofCyclicNormalizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64Conjugation.ofCommutingConjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64Conjugation.ofAbelianNormalCoalescence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64Conjugation.ofAbelianIndexTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64Conjugation.ofCyclicIndexTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+doubling: 68 presentations checked
+inversion, two rails: 71 presentations checked
+inversion, four rails: 781 presentations checked
+negative doubling: 115 presentations checked
+other multipliers: 8991 presentations checked
+total: 10026

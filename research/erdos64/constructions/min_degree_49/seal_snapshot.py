@@ -220,7 +220,19 @@ def seal(args):
         require((src / name).read_bytes() == data, f"live source differs: {name}")
     for kind in ("rank", "serial"):
         payload[f"linux/{kind}"] = (scratch / kind).read_bytes()
-    payload["compiler.json"] = dump(compiler_details(scratch))
+    if args.archived_build:
+        original = read_checked_archive(args.archived_build)
+        for name in ("build.json", "source.tar.gz", "linux/rank", "linux/serial"):
+            require(payload[name] == original[name], f"archived build differs: {name}")
+        payload["compiler.json"] = original["compiler.json"]
+        payload["restart-runtime.json"] = dump({
+            "build_archive_sha256": sha(args.archived_build.read_bytes()),
+            "kernel": command("uname", "-a"),
+            "dynamic_links": {kind: command("ldd", str(scratch / kind))
+                              for kind in ("rank", "serial")},
+        })
+    else:
+        payload["compiler.json"] = dump(compiler_details(scratch))
     this = Path(__file__).resolve()
     payload[this.name] = this.read_bytes()
     payload["resume-controller.py"] = this.with_name("resume-controller.py").read_bytes()
@@ -316,6 +328,8 @@ def main():
     make.add_argument("--scratch", type=Path, default=Path("/scratch/erdos64-cap-49"))
     make.add_argument("--output", type=Path, default=Path("/output/erdos64-cap-49"))
     make.add_argument("--source", type=Path, default=Path("/scratch/erdos64-cap49-source"))
+    make.add_argument("--archived-build", type=Path,
+                      help="checkpoint supplying the byte-identical executables and their compiler record")
     make.add_argument("--label", help="immutable archive suffix; defaults to the UTC timestamp")
     make.set_defaults(run=seal)
     check = commands.add_parser("audit")

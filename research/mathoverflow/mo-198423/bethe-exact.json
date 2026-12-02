@@ -1,0 +1,16 @@
+[
+  {
+    "capacity": 3,
+    "quota": 3,
+    "degree_sum": 9,
+    "feasible_tables": 55,
+    "normalized_partition_sum": "253038303/62500000"
+  },
+  {
+    "capacity": 4,
+    "quota": 2,
+    "degree_sum": 12,
+    "feasible_tables": 21,
+    "normalized_partition_sum": "13476375/3764768"
+  }
+]

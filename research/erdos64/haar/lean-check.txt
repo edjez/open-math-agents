@@ -1,0 +1,5 @@
+Lean 4.33.1
+Mathlib revision 0df444a360eaa60ab8c11dca51a86af692955474
+'Erdos64Rectangle.ofLocalCommutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64Rectangle.abelianHaar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64Rectangle.many_noncommuting_labels' depends on axioms: [propext, Classical.choice, Quot.sound]

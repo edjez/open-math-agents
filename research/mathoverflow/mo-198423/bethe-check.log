@@ -1,0 +1,2 @@
+'KashyapBethe.edge_product_le_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KashyapBethe.no_strict_minority_split' depends on axioms: [propext, Classical.choice, Quot.sound]

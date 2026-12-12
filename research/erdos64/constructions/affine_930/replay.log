@@ -1,0 +1,14 @@
+14 ggtGGtgtGtGtgt (6, 6, 2)
+14 ggtGtGtggtGtGt (6, 6, 2)
+15 ggggggggggggggg (0, 0, 15)
+16 ggggggtGtGGtGGGt (4, 4, 8)
+16 ggggtGGGGtGGtggt (4, 4, 8)
+16 ggggtGtGtGtGGtgt (6, 6, 4)
+16 gggtgtGGGtGtgtGt (6, 6, 4)
+16 gggtgtGtGGtgtGGt (6, 6, 4)
+16 gggtGtgtGtgtGGGt (6, 6, 4)
+16 gggtGtGtGGtGtggt (6, 6, 4)
+translation 197 cycle constraints, 3907 variables, 5382 clauses
+binary LRAT checked; input clauses 5382, RUP steps 1261, empty clause verified
+point 235 cycle constraints, 5094 variables, 7308 clauses
+binary LRAT checked; input clauses 7308, RUP steps 48256, empty clause verified

@@ -1,0 +1,7 @@
+original graph6 SHA-256 3c1c438e917ac66ddb3e2912b7ea0e6b242fe7f6271f90605aa6b08cced62aeb
+base length 14 distinct translated inequalities 62
+base length 14 distinct translated inequalities 31
+base length 15 distinct translated inequalities 6
+fixed t-mark orbits: [52, 53]
+verified 848 ternary splits and 1697 integer contradictions
+Every order-15 invariant marking has a base 14- or 15-cycle that lifts to 64.
